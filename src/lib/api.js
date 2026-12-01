@@ -46,7 +46,16 @@ export const api = {
       method: "POST",
       body: JSON.stringify({}),
     }),
-  getUsers: () => request("/api/users"),
+  getUsers: (params = {}) => {
+    if (typeof params === "string") {
+      return request(`/api/users?turmaId=${encodeURIComponent(params)}`);
+    }
+    const q = new URLSearchParams();
+    if (params?.turmaId) q.append("turmaId", params.turmaId);
+    if (params?.role) q.append("role", params.role);
+    const qs = q.toString() ? `?${q.toString()}` : "";
+    return request(`/api/users${qs}`);
+  },
   checkUsernameAvailability: (username) =>
     request(`/api/users/username/${encodeURIComponent(username)}/availability`),
   createUser: (payload) =>
@@ -564,9 +573,12 @@ export const api = {
     const params = turmaId ? `?turmaId=${turmaId}` : "";
     return request(`/api/exams/analytics${params}`);
   },
-  getExamApplications: (turmaId) => {
-    const params = turmaId ? `?turmaId=${turmaId}` : "";
-    return request(`/api/exams/applications${params}`);
+  getExamApplications: (turmaId, studentId) => {
+    const params = new URLSearchParams();
+    if (turmaId) params.append("turmaId", turmaId);
+    if (studentId) params.append("studentId", studentId);
+    const queryString = params.toString() ? `?${params.toString()}` : "";
+    return request(`/api/exams/applications${queryString}`);
   },
   deleteExamApplication: (id, payload = {}) =>
     request(`/api/exams/applications/${id}`, {

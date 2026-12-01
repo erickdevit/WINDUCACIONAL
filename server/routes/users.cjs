@@ -30,7 +30,13 @@ module.exports = function injectUsersRoutes(ctx) {
   );
 
   app.get("/api/users", requireAuth, requireProfessor, async (req, res) => {
-    const users = await listUsers();
+    let users = await listUsers();
+    if (req.query.turmaId) {
+      users = users.filter((u) => u.turma_id === req.query.turmaId);
+    }
+    if (req.query.role) {
+      users = users.filter((u) => u.role === req.query.role);
+    }
     res.json({ users: users.map(publicUser) });
   });
 

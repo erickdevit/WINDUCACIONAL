@@ -401,6 +401,21 @@ module.exports = function injectExamsRoutes(ctx) {
     async (req, res, next) => {
       try {
         const turmaId = req.query.turmaId || null;
+        const studentId = req.query.studentId || req.query.userId || null;
+        const conditions = [];
+        const values = [];
+
+        if (turmaId) {
+          values.push(turmaId);
+          conditions.push(`student.turma_id = $${values.length}`);
+        }
+        if (studentId) {
+          values.push(studentId);
+          conditions.push(`(i.user_id = $${values.length} OR student.id = $${values.length})`);
+        }
+
+        const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
+
         const result = await pool.query(
           `
       SELECT
@@ -445,20 +460,20 @@ module.exports = function injectExamsRoutes(ctx) {
         SELECT *
         FROM exam_application_batches
         ORDER BY created_at DESC
-        LIMIT 50
+        LIMIT 100
       ) b
       LEFT JOIN users teacher ON teacher.id = b.applied_by
       LEFT JOIN users canceller ON canceller.id = b.cancelled_by
       LEFT JOIN exam_application_items i ON i.batch_id = b.id
       LEFT JOIN exams e ON e.id = i.exam_id
-      LEFT JOIN turmas t ON t.id = e.turma_id
       LEFT JOIN users student ON student.id = i.user_id
+      LEFT JOIN turmas t ON t.id = COALESCE(student.turma_id, e.turma_id)
       LEFT JOIN exam_submissions s
         ON s.exam_id = i.exam_id AND s.user_id = i.user_id
-      ${turmaId ? "WHERE student.turma_id = $1" : ""}
+      ${whereClause}
       ORDER BY b.created_at DESC, i.created_at ASC
     `,
-          turmaId ? [turmaId] : []
+          values
         );
 
         const batches = new Map();
