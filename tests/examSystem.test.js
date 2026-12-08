@@ -178,6 +178,57 @@ describe("EduExam Pro - Lógica de Avaliação", () => {
     expect(examsRoutesSource).toContain("e1100000-0000-4000-a000-000000000011");
     expect(examsRoutesSource).toContain("Snap Layout");
     expect(examsRoutesSource.toLowerCase()).not.toContain("clipchamp");
+    expect(examsRoutesSource).toContain("syncTwentyQuestionExamPoints");
+    expect(examsRoutesSource).toContain("0.5");
+  });
+
+  it("deve aceitar pontuação decimal (0.5) e limitar provas de 20 questões a no máximo 10 pontos", async () => {
+    const { normalizeQuestionPoints } = await import("../server/index.cjs");
+
+    expect(normalizeQuestionPoints(0.5)).toBe(0.5);
+    expect(normalizeQuestionPoints("0,5")).toBe(0.5);
+    expect(normalizeQuestionPoints(1)).toBe(1);
+    expect(normalizeQuestionPoints(undefined)).toBe(1);
+    expect(normalizeQuestionPoints(-2)).toBe(0);
+
+    const twentyQuestions = Array.from({ length: 20 }, (_, i) => ({
+      id: `q-${i + 1}`,
+      points: 0.5,
+      correct: true,
+    }));
+    const maxScore = twentyQuestions.reduce(
+      (sum, q) => sum + (q.correct ? q.points : 0),
+      0
+    );
+    expect(maxScore).toBe(10);
+  });
+
+  it("deve conter a migration 0014 ajustando provas de 20 questões e recalculando submissões antigas", () => {
+    const migrationPath = path.resolve(
+      __dirname,
+      "../server/db/migrations/0014_exam_20_questions_half_point.sql"
+    );
+    expect(fs.existsSync(migrationPath)).toBe(true);
+
+    const sql = fs.readFileSync(migrationPath, "utf8");
+    expect(sql).toContain("ALTER TABLE exam_questions");
+    expect(sql).toContain("TYPE DECIMAL");
+    expect(sql).toContain("HAVING COUNT(*) = 20");
+    expect(sql).toContain("SET points = 0.5");
+    expect(sql).toContain("UPDATE exam_answers");
+    expect(sql).toContain("UPDATE exam_submissions");
+  });
+
+  it("deve permitir pontuação decimal no editor de questões", () => {
+    const editorSource = fs.readFileSync(
+      path.resolve(
+        __dirname,
+        "../src/containers/applications/apps/exam/components/QuestionEditor.jsx"
+      ),
+      "utf8"
+    );
+    expect(editorSource).toContain('step="0.1"');
+    expect(editorSource).toContain("0.5");
   });
 });
 

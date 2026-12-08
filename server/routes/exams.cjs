@@ -27,6 +27,21 @@ module.exports = function injectExamsRoutes(ctx) {
 
   const WINDOWS_11_EXAM_ID = "e1100000-0000-4000-a000-000000000011";
 
+  const syncTwentyQuestionExamPoints = async (dbClient, examId) => {
+    const countRes = await dbClient.query(
+      "SELECT COUNT(*)::int AS total FROM exam_questions WHERE exam_id = $1",
+      [examId]
+    );
+    if (countRes.rows[0]?.total === 20) {
+      await dbClient.query(
+        "UPDATE exam_questions SET points = 0.5 WHERE exam_id = $1 AND points <> 0.5",
+        [examId]
+      );
+      return true;
+    }
+    return false;
+  };
+
   const ensureDefaultExams = async () => {
     try {
       const check = await pool.query(
@@ -278,7 +293,7 @@ module.exports = function injectExamsRoutes(ctx) {
         await pool.query(
           `INSERT INTO exam_questions (
             id, exam_id, type, text, options, correct_answer, validation_rules, points, time_limit, order_index
-          ) VALUES ($1, $2, 'mcq', $3, $4, $5, '[]'::jsonb, 1, 0, $6)
+          ) VALUES ($1, $2, 'mcq', $3, $4, $5, '[]'::jsonb, 0.5, 0, $6)
           ON CONFLICT (id) DO UPDATE SET
             text = EXCLUDED.text,
             options = EXCLUDED.options,
@@ -999,9 +1014,15 @@ module.exports = function injectExamsRoutes(ctx) {
             orderIndex || 0,
           ]
         );
-        res
-          .status(201)
-          .json({ question: publicExamQuestionFull(result.rows[0]) });
+        const adjustedToHalfPoint = await syncTwentyQuestionExamPoints(
+          pool,
+          req.params.id
+        );
+        const createdQuestion = publicExamQuestionFull(result.rows[0]);
+        if (adjustedToHalfPoint) {
+          createdQuestion.points = 0.5;
+        }
+        res.status(201).json({ question: createdQuestion });
       } catch (error) {
         next(error);
       }
@@ -1088,6 +1109,7 @@ module.exports = function injectExamsRoutes(ctx) {
         if (result.rowCount === 0) {
           return res.status(404).json({ error: "Questão não encontrada." });
         }
+        await syncTwentyQuestionExamPoints(pool, req.params.id);
         res.status(204).end();
       } catch (error) {
         next(error);
@@ -1174,6 +1196,7 @@ module.exports = function injectExamsRoutes(ctx) {
             .map((answer) => [answer.questionId, answer])
         );
 
+        const isTwentyQuestionExam = questions.length === 20;
         for (const question of questions) {
           const ans = answersByQuestion.get(question.id) || {};
           const answerText =
@@ -1185,7 +1208,10 @@ module.exports = function injectExamsRoutes(ctx) {
                   question.validation_rules,
                   practicalSnapshot
                 );
-          const pointsAwarded = isCorrect ? Number(question.points || 0) : 0;
+          const questionPoints = isTwentyQuestionExam
+            ? 0.5
+            : Number(question.points || 0);
+          const pointsAwarded = isCorrect ? questionPoints : 0;
 
           await client.query(
             `INSERT INTO exam_answers (id, submission_id, question_id, answer_text, is_correct, points_awarded)

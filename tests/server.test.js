@@ -220,7 +220,7 @@ describe("Backend - avaliações", () => {
   it("deve calcular notas no servidor sem confiar em pontuação do cliente", () => {
     expect(serverCode).toContain("gradePracticalRules");
     expect(serverCode).toContain(
-      "pointsAwarded = isCorrect ? Number(question.points || 0) : 0"
+      "const pointsAwarded = isCorrect ? questionPoints : 0"
     );
     expect(serverCode).not.toContain(
       "const { questionId, answerText, isCorrect, pointsAwarded } = ans"

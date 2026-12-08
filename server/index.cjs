@@ -602,7 +602,15 @@ const isRecordInsideSchedule = (record, schedule) => {
 
 const normalizeExamTimeLimit = (value) => clampInteger(value, 0, 0, 1440);
 
-const normalizeQuestionPoints = (value) => clampInteger(value, 1, 0, 1000);
+const normalizeQuestionPoints = (value) => {
+  if (value === null || value === undefined || value === "") return 1;
+  const parsed = Number(
+    typeof value === "string" ? value.replace(",", ".") : value
+  );
+  if (!Number.isFinite(parsed)) return 1;
+  const clamped = Math.min(1000, Math.max(0, parsed));
+  return Math.round(clamped * 100) / 100;
+};
 
 const normalizeExamQuestionType = (value) => {
   const type = String(value || "")
@@ -2024,4 +2032,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { app, start };
+module.exports = { app, start, normalizeQuestionPoints };

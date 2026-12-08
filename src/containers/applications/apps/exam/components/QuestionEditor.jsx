@@ -19,6 +19,12 @@ export const QuestionEditor = ({ exam, onBack }) => {
 
   const multipleChoiceQuestions = questions.filter((q) => q.type === "mcq");
   const practicalQuestions = questions.filter((q) => q.type === "practical");
+  const totalPoints =
+    Math.round(
+      questions.reduce((sum, q) => sum + Number(q.points || 0), 0) * 100
+    ) / 100;
+  const defaultPointsForCount = (count) =>
+    count === 19 || count === 20 ? 0.5 : 1;
 
   useEffect(() => {
     loadQuestions();
@@ -75,7 +81,7 @@ export const QuestionEditor = ({ exam, onBack }) => {
     }
   };
 
-  const resetForm = () => {
+  const resetForm = (nextCount = questions.length) => {
     setShowAdd(false);
     setEditingId(null);
     setNewNewQ({
@@ -83,7 +89,7 @@ export const QuestionEditor = ({ exam, onBack }) => {
       text: "",
       options: ["", "", "", ""],
       correctAnswer: "a",
-      points: 1,
+      points: defaultPointsForCount(nextCount),
       timeLimit: 0,
       validationRules: [],
     });
@@ -179,7 +185,8 @@ export const QuestionEditor = ({ exam, onBack }) => {
         <div>
           <h2>{exam.title}</h2>
           <span>
-            {questions.length} questão{questions.length === 1 ? "" : "ões"}
+            {questions.length} questão{questions.length === 1 ? "" : "ões"} ·{" "}
+            {totalPoints} pts
           </span>
         </div>
       </div>
@@ -197,7 +204,19 @@ export const QuestionEditor = ({ exam, onBack }) => {
         )}
         <button
           className="question-add-button"
-          onClick={() => setShowAdd(true)}
+          onClick={() => {
+            setEditingId(null);
+            setNewNewQ({
+              type: "mcq",
+              text: "",
+              options: ["", "", "", ""],
+              correctAnswer: "a",
+              points: defaultPointsForCount(questions.length),
+              timeLimit: 0,
+              validationRules: [],
+            });
+            setShowAdd(true);
+          }}
         >
           Adicionar questão
         </button>
@@ -244,6 +263,8 @@ export const QuestionEditor = ({ exam, onBack }) => {
                     <label className="exam-field-label">Pontos</label>
                     <input
                       type="number"
+                      step="0.1"
+                      min="0"
                       className="w-full p-2 border rounded"
                       value={newQ.points}
                       onChange={(e) =>
