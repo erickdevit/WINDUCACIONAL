@@ -4,6 +4,8 @@ Esta pasta contém os documentos-chave do simulador educacional. Ela deve evolui
 
 ## Documentos
 
+- `product-review-current.md`: registra a leitura de produto do código atual e um backlog recomendado para validação e evolução.
+
 - `product-vision.md`: define o objetivo do produto, público-alvo, escopo atual e escopo futuro.
 - `architecture.md`: descreve a arquitetura existente, a arquitetura alvo e as regras para evolução técnica.
 - `security.md`: registra princípios de segurança, riscos atuais e requisitos para frontend, backend, banco e arquivos persistentes.
