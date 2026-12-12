@@ -1,0 +1,682 @@
+.typingTextCardPreview {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-family: "Calibri", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.typingWordWorkspace {
+  background: #e9e8e6;
+  color: #1f2937;
+  font-family: "Segoe UI", "Calibri", system-ui, -apple-system, sans-serif;
+}
+
+body[data-theme="dark"] .typingWordWorkspace {
+  background: #1f2126;
+}
+
+.typingWordHiddenInput {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 2px;
+  opacity: 0;
+  pointer-events: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  resize: none;
+  z-index: -1;
+}
+
+.typingWordTopBar {
+  height: 44px;
+  flex-shrink: 0;
+  background: #185abd;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 14px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 16%);
+  z-index: 15;
+}
+
+body[data-theme="dark"] .typingWordTopBar {
+  background: #16448c;
+}
+
+.typingWordTopBarLeft,
+.typingWordTopBarRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.typingWordBarBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgb(255 255 255 / 12%);
+  border: 1px solid rgb(255 255 255 / 16%);
+  transition: background 0.15s ease;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    background: rgb(255 255 255 / 22%);
+  }
+}
+
+.typingWordDocDivider {
+  width: 1px;
+  height: 18px;
+  background: rgb(255 255 255 / 26%);
+  flex-shrink: 0;
+}
+
+.typingWordDocTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  min-width: 0;
+}
+
+.typingWordDocBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #185abd;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.typingWordZoomGroup {
+  display: inline-flex;
+  align-items: center;
+  background: rgb(255 255 255 / 12%);
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.typingWordZoomBtn {
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background: rgb(255 255 255 / 18%);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.typingWordZoomValue {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0 6px;
+  color: rgb(255 255 255 / 92%);
+  min-width: 40px;
+  text-align: center;
+}
+
+.typingWordRulerStrip {
+  height: 22px;
+  flex-shrink: 0;
+  background: #f3f2f1;
+  border-bottom: 1px solid #d6d4d2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 16px;
+  user-select: none;
+  overflow: hidden;
+}
+
+body[data-theme="dark"] .typingWordRulerStrip {
+  background: #27292f;
+  border-bottom-color: #363942;
+}
+
+.typingWordRulerTrack {
+  width: 100%;
+  max-width: 816px;
+  height: 15px;
+  background: #ffffff;
+  border: 1px solid #dcdad8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 56px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+body[data-theme="dark"] .typingWordRulerTrack {
+  background: #32353d;
+  border-color: #424652;
+}
+
+.typingWordRulerCm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  width: 16px;
+}
+
+.typingWordRulerTick {
+  width: 1px;
+  height: 4px;
+  background: #9ca3af;
+}
+
+.typingWordRulerNum {
+  font-size: 9px;
+  line-height: 1;
+  color: #6b7280;
+  margin-top: 1px;
+}
+
+body[data-theme="dark"] .typingWordRulerNum {
+  color: #a1a7b3;
+}
+
+.typingWordScrollViewport {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: auto;
+  padding: 28px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: text;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #b4b2b0 transparent;
+
+  &::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #b9b7b5;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+
+    &:hover {
+      background: #94918e;
+      background-clip: padding-box;
+    }
+  }
+}
+
+.typingWordPage {
+  width: 100%;
+  max-width: 816px;
+  min-height: 920px;
+  background: #ffffff;
+  color: #1f2937;
+  border: 1px solid #d4d2d0;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 8%), 0 12px 32px rgb(0 0 0 / 10%);
+  padding: 58px 72px 84px;
+  box-sizing: border-box;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+body[data-theme="dark"] .typingWordPage {
+  border-color: #3a3d46;
+  box-shadow: 0 6px 28px rgb(0 0 0 / 42%);
+}
+
+.typingWordPageHeader {
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #e5e7eb;
+  user-select: none;
+}
+
+.typingWordPageMeta {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #185abd;
+  margin-bottom: 6px;
+}
+
+.typingWordPageTitle {
+  font-family: "Calibri", "Segoe UI", Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #111827;
+  margin: 0;
+}
+
+.typingWordPageSubtitle {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 6px 0 0;
+}
+
+.typingWordPageBody {
+  font-family: "Calibri", "Segoe UI", "Liberation Sans", sans-serif;
+  line-height: 1.9;
+  letter-spacing: 0.005em;
+  user-select: none;
+  word-break: break-word;
+}
+
+.typingWordParagraph {
+  margin: 0 0 1.2em;
+  text-indent: 1.8em;
+  text-align: left;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.typingWordChar {
+  white-space: pre-wrap;
+  transition: color 0.08s ease, background-color 0.08s ease;
+
+  &.isPending {
+    color: #9ca3af;
+  }
+
+  &.isTyped {
+    color: #111827;
+  }
+
+  &.isWrong {
+    color: #b91c1c;
+    background: #fee2e2;
+    border-bottom: 2px solid #ef4444;
+    border-radius: 2px;
+  }
+
+  &.isWrongSpace {
+    background: #fecaca;
+    border-bottom: 2px solid #ef4444;
+  }
+}
+
+.typingWordCaret {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 1.05em;
+  vertical-align: -0.14em;
+  z-index: 5;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: -0.06em;
+    width: 2px;
+    height: 1.22em;
+    background: #185abd;
+    border-radius: 1px;
+    animation: typing-word-caret-blink 0.95s steps(2, start) infinite;
+  }
+
+  &.isPaused::after {
+    animation: none;
+    opacity: 0.35;
+  }
+}
+
+@keyframes typing-word-caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.typingWordEnterMark {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+  font-size: 0.72em;
+  font-family: "Segoe UI", sans-serif;
+  color: #cbd5e1;
+  vertical-align: baseline;
+  transition: all 0.12s ease;
+
+  &.isCurrent {
+    color: #185abd;
+    background: #e8f0fe;
+    border: 1px solid #bfdbfe;
+    border-radius: 4px;
+    padding: 0 5px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  &.isTyped {
+    color: #e2e8f0;
+  }
+
+  &.isWrong {
+    color: #b91c1c;
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+    border-radius: 4px;
+    padding: 0 4px;
+    font-weight: 700;
+  }
+}
+
+.typingWordStatusBar {
+  height: 30px;
+  flex-shrink: 0;
+  background: #f3f2f1;
+  border-top: 1px solid #d6d4d2;
+  color: #4b5563;
+  font-size: 11px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  gap: 12px;
+  user-select: none;
+}
+
+body[data-theme="dark"] .typingWordStatusBar {
+  background: #24262c;
+  border-top-color: #353841;
+  color: #cbd5e1;
+}
+
+.typingWordStatusLeft,
+.typingWordStatusRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.typingWordStatusSep {
+  opacity: 0.45;
+}
+
+.typingWordFocusNotice {
+  border: 0;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+
+  &:hover {
+    background: #fde68a;
+  }
+}
+
+.typingWordMiniProgress {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.typingWordMiniProgressTrack {
+  width: 74px;
+  height: 5px;
+  background: #d1d5db;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+body[data-theme="dark"] .typingWordMiniProgressTrack {
+  background: #3f434e;
+}
+
+.typingWordMiniProgressFill {
+  height: 100%;
+  background: #185abd;
+  border-radius: 999px;
+  transition: width 0.15s ease;
+}
+
+.typingWordResultBackdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(15 23 42 / 46%);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 30;
+}
+
+.typingWordResultCard {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  color: #111827;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 20px 50px rgb(15 23 42 / 24%);
+  padding: 28px 26px;
+  text-align: center;
+}
+
+body[data-theme="dark"] .typingWordResultCard {
+  background: #1c1e24;
+  color: #f8fafc;
+  border-color: #323642;
+}
+
+.typingWordResultIcon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  border-radius: 999px;
+  background: #e8f0fe;
+  color: #185abd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body[data-theme="dark"] .typingWordResultIcon {
+  background: rgb(24 90 189 / 25%);
+  color: #60a5fa;
+}
+
+.typingWordResultTitle {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.typingWordResultDocName {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 4px 0 20px;
+}
+
+body[data-theme="dark"] .typingWordResultDocName {
+  color: #9ca3af;
+}
+
+.typingWordResultMetrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.typingWordResultMetric {
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  span {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #64748b;
+  }
+
+  strong {
+    font-size: 18px;
+    font-weight: 800;
+    color: #111827;
+  }
+}
+
+body[data-theme="dark"] .typingWordResultMetric {
+  background: #252830;
+  border-color: #363a46;
+
+  span {
+    color: #94a3b8;
+  }
+
+  strong {
+    color: #f8fafc;
+  }
+}
+
+.typingWordResultActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.typingWordPrimaryAction,
+.typingWordSecondaryAction,
+.typingWordGhostAction {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.typingWordPrimaryAction {
+  background: #185abd;
+  color: #ffffff;
+  border: 0;
+
+  &:hover {
+    background: #144aa0;
+  }
+}
+
+.typingWordSecondaryAction {
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+
+  &:hover {
+    background: #e2e8f0;
+  }
+}
+
+body[data-theme="dark"] .typingWordSecondaryAction {
+  background: #2b2f3a;
+  color: #f8fafc;
+  border-color: #3f4554;
+
+  &:hover {
+    background: #343946;
+  }
+}
+
+.typingWordGhostAction {
+  background: transparent;
+  color: #64748b;
+  border: 0;
+
+  &:hover {
+    color: #111827;
+    background: #f8fafc;
+  }
+}
+
+body[data-theme="dark"] .typingWordGhostAction {
+  color: #94a3b8;
+
+  &:hover {
+    color: #ffffff;
+    background: #252830;
+  }
+}
+
+@media (max-width: 768px) {
+  .typingWordScrollViewport {
+    padding: 14px 10px 44px;
+  }
+
+  .typingWordPage {
+    padding: 28px 22px 48px;
+    min-height: 680px;
+  }
+
+  .typingWordPageTitle {
+    font-size: 20px;
+  }
+
+  .typingWordRulerTrack {
+    padding: 0 20px;
+  }
+
+  .typingWordZoomGroup {
+    display: none;
+  }
+}

@@ -5,6 +5,7 @@ import { Icon } from "../../../../utils/general";
 import { AppWindow } from "../../../../components/shared/AppWindow";
 import { api } from "../../../../lib/api";
 import { TYPING_LESSONS } from "../assets/typingLessons";
+import { TYPING_LONG_TEXTS } from "../assets/typingLongTexts";
 import {
   PASS_MIN_ACCURACY,
   PASS_MIN_WPM,
@@ -22,6 +23,8 @@ import { TypingPvpGame } from "../TypingPvpGame";
 import { TypingDifficultyAssignmentPanel } from "../TypingDifficultyAssignmentPanel";
 import TypingKeyboard from "./TypingKeyboard";
 import { TypingLessonResetSection } from "./TypingLessonResetSection";
+import { TypingTextsView } from "./TypingTextsView";
+import { TypingWordSheet } from "./TypingWordSheet";
 
 const COMBO_REWARDS = {
   8: "Aquecendo",
@@ -36,6 +39,41 @@ const FAILURE_SPARKS = Array.from({ length: 12 }, (_, index) => index);
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 const getVariantStorageKey = (username) => `typingLessonVariants_${username}`;
+
+const getCompletedTextsStorageKey = (username) =>
+  `typingCompletedTexts_${username}`;
+
+const KNOWN_LONG_TEXT_IDS = new Set(TYPING_LONG_TEXTS.map((item) => item.id));
+
+const parseCompletedTextsFromStorage = (raw) => {
+  if (!raw || typeof raw !== "string") return {};
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return {};
+    }
+    const sanitized = {};
+    for (const [id, entry] of Object.entries(parsed)) {
+      if (!KNOWN_LONG_TEXT_IDS.has(id) || !entry || typeof entry !== "object") {
+        continue;
+      }
+      const bestWpm = Number(entry.bestWpm);
+      const bestAccuracy = Number(entry.bestAccuracy);
+      sanitized[id] = {
+        bestWpm: Number.isFinite(bestWpm) && bestWpm >= 0 ? Math.round(bestWpm) : 0,
+        bestAccuracy:
+          Number.isFinite(bestAccuracy) && bestAccuracy >= 0
+            ? Math.min(100, Math.round(bestAccuracy))
+            : 100,
+        completedAt:
+          typeof entry.completedAt === "string" ? entry.completedAt : null,
+      };
+    }
+    return sanitized;
+  } catch (_) {
+    return {};
+  }
+};
 
 const getLessonVariantIndex = (lesson, variantMap) => {
   const savedIndex = Number(variantMap?.[lesson.id] || 0);
@@ -126,6 +164,8 @@ export const TypingApp = ({ standalone = false }) => {
   const [loadingRanking, setLoadingRanking] = useState(false);
   const [completedLessons, setCompletedLessons] = useState([]);
   const [lessonVariants, setLessonVariants] = useState({});
+  const [selectedLongText, setSelectedLongText] = useState(null);
+  const [completedTexts, setCompletedTexts] = useState({});
   const [combo, setCombo] = useState(0);
   const [bestCombo, setBestCombo] = useState(0);
   const [momentum, setMomentum] = useState(0);
@@ -243,16 +283,24 @@ export const TypingApp = ({ standalone = false }) => {
   useEffect(() => {
     if (!user?.username) {
       setLessonVariants({});
+      setCompletedTexts({});
       return;
     }
-    const saved = localStorage.getItem(getVariantStorageKey(user.username));
-    if (saved) {
-      try {
-        setLessonVariants(JSON.parse(saved));
-        return;
-      } catch (e) {}
+    try {
+      const saved = localStorage.getItem(getVariantStorageKey(user.username));
+      setLessonVariants(saved ? JSON.parse(saved) : {});
+    } catch (_) {
+      setLessonVariants({});
     }
-    setLessonVariants({});
+    try {
+      setCompletedTexts(
+        parseCompletedTextsFromStorage(
+          localStorage.getItem(getCompletedTextsStorageKey(user.username))
+        )
+      );
+    } catch (_) {
+      setCompletedTexts({});
+    }
   }, [user?.username]);
 
   useEffect(() => {
@@ -865,8 +913,53 @@ export const TypingApp = ({ standalone = false }) => {
     launchLesson(currentLesson);
   };
 
+  const selectedLongTextIndex = selectedLongText
+    ? TYPING_LONG_TEXTS.findIndex((item) => item.id === selectedLongText.id)
+    : -1;
+  const nextLongText =
+    selectedLongTextIndex >= 0
+      ? TYPING_LONG_TEXTS[selectedLongTextIndex + 1] || null
+      : null;
+
+  const handleOpenLongText = (textItem) => {
+    setSelectedLongText(textItem);
+    setView("text-practice");
+  };
+
+  const handleCompleteLongText = (textId, summary) => {
+    if (!KNOWN_LONG_TEXT_IDS.has(textId)) return;
+    const existing = completedTexts[textId];
+    const nextEntry = {
+      bestWpm: Math.max(existing?.bestWpm || 0, summary?.wpm || 0),
+      bestAccuracy: Math.max(
+        existing?.bestAccuracy || 0,
+        summary?.accuracy || 0
+      ),
+      completedAt: summary?.completedAt || new Date().toISOString(),
+    };
+    const next = { ...completedTexts, [textId]: nextEntry };
+    setCompletedTexts(next);
+    if (user?.username) {
+      try {
+        localStorage.setItem(
+          getCompletedTextsStorageKey(user.username),
+          JSON.stringify(next)
+        );
+      } catch (_) {}
+    }
+  };
+
+  const handleNextLongText = () => {
+    if (nextLongText) {
+      setSelectedLongText(nextLongText);
+      setView("text-practice");
+    } else {
+      setView("texts");
+    }
+  };
+
   const appScreenTop =
-    view === "lesson" ? null : (
+    view === "lesson" || view === "text-practice" ? null : (
       <div className="flex items-center justify-between px-8 py-4 border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-[#18181b] z-10">
         <div className="flex space-x-2">
           <button
@@ -878,6 +971,16 @@ export const TypingApp = ({ standalone = false }) => {
             onClick={() => setView("menu")}
           >
             Lições
+          </button>
+          <button
+            className={`px-4 py-2 text-sm font-bold rounded-lg transition-colors ${
+              view === "texts"
+                ? "bg-[#ffcc02] text-black"
+                : "bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700"
+            }`}
+            onClick={() => setView("texts")}
+          >
+            Textos
           </button>
           <button
             className={`px-4 py-2 text-sm font-bold rounded-lg transition-colors ${
@@ -1109,6 +1212,23 @@ export const TypingApp = ({ standalone = false }) => {
             })}
           </div>
         </div>
+      )}
+
+      {view === "texts" && (
+        <TypingTextsView
+          completedTexts={completedTexts}
+          onSelectText={handleOpenLongText}
+        />
+      )}
+
+      {view === "text-practice" && selectedLongText && (
+        <TypingWordSheet
+          textItem={selectedLongText}
+          onBack={() => setView("texts")}
+          onNextText={handleNextLongText}
+          hasNextText={Boolean(nextLongText)}
+          onComplete={handleCompleteLongText}
+        />
       )}
 
       {view.startsWith("games") &&
