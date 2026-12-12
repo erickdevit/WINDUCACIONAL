@@ -56,8 +56,10 @@ const createStoreMock = (overrides = {}) => {
 
 describe("Catálogo de Textos Longos - Digitação", () => {
   it("deve oferecer vários textos longos com múltiplos parágrafos e pontuação digitável", () => {
-    expect(TYPING_LONG_TEXTS.length).toBeGreaterThanOrEqual(10);
+    expect(TYPING_LONG_TEXTS.length).toBeGreaterThanOrEqual(20);
     expect(TYPING_TEXT_CATEGORIES).toContain("Todos");
+    expect(TYPING_TEXT_CATEGORIES).toContain("Contos de fadas");
+    expect(TYPING_TEXT_CATEGORIES).toContain("Histórias");
 
     const ids = new Set();
     for (const item of TYPING_LONG_TEXTS) {
@@ -72,6 +74,22 @@ describe("Catálogo de Textos Longos - Digitação", () => {
 
       // Evita caracteres tipográficos que não existem diretamente no teclado ABNT2
       expect(item.text).not.toMatch(/[“”‘’—…]/);
+    }
+  });
+
+  it("deve incluir contos de fadas e histórias de 300, 400, 500 e 600 palavras", () => {
+    const expectedCounts = [300, 400, 500, 600];
+
+    const fairyTaleCounts = TYPING_LONG_TEXTS.filter(
+      (item) => item.category === "Contos de fadas"
+    ).map((item) => item.wordCount);
+    const storyCounts = TYPING_LONG_TEXTS.filter(
+      (item) => item.category === "Histórias"
+    ).map((item) => item.wordCount);
+
+    for (const count of expectedCounts) {
+      expect(fairyTaleCounts).toContain(count);
+      expect(storyCounts).toContain(count);
     }
   });
 });
