@@ -534,9 +534,8 @@ function ArcadeView({ visible }) {
             <div className="rankingsTableContainer">
               <GameRankingBoard
                 title="Hall da Fama do Arcade"
-                subtitle="Vitórias, partidas e pontos dos jogos da turma."
-                bannerSrc="/img/games/arcade-fame-crest.jpg"
-                theme="arcade"
+                subtitle="Vitórias, partidas e pontos."
+                tone="dark"
                 scoreLabel="Pontos"
                 emptyMessage="Nenhuma pontuação registrada para este ranking ainda."
                 entries={(rankingScope === "turma"

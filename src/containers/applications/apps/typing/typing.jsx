@@ -1081,12 +1081,12 @@ export const TypingApp = ({ standalone = false }) => {
         {(view === "ranking" ||
           view === "games-scores" ||
           view === "games-pvp-scores") && (
-          <div className="absolute left-1/2 -translate-x-1/2 flex bg-gray-900 dark:bg-black rounded-lg p-1">
+          <div className="flex bg-gray-200 dark:bg-gray-800 rounded-lg p-1">
             <button
               className={`px-4 py-1.5 text-sm font-bold rounded-md transition-all ${
                 rankingTab === "global"
                   ? "bg-[#ffcc02] text-black"
-                  : "bg-transparent text-white hover:bg-white/10"
+                  : "bg-transparent text-gray-700 dark:text-gray-200 hover:bg-white/70"
               }`}
               onClick={() => setRankingTab("global")}
             >
@@ -1098,7 +1098,7 @@ export const TypingApp = ({ standalone = false }) => {
                 className={`px-4 py-1.5 text-sm font-bold rounded-md transition-all ${
                   rankingTab === "turma"
                     ? "bg-[#ffcc02] text-black"
-                    : "bg-transparent text-white hover:bg-white/10"
+                    : "bg-transparent text-gray-700 dark:text-gray-200 hover:bg-white/70"
                 }`}
                 onClick={() => setRankingTab("turma")}
               >
@@ -1125,27 +1125,19 @@ export const TypingApp = ({ standalone = false }) => {
     <div onClick={handleFocus}>
       {view === "menu" && (
         <div className="typingLessonHub max-w-6xl mx-auto p-10 animate-fade-in pb-20">
-          <div className="typingLessonHero mb-8">
+          <div className="typingLessonHeader mb-8">
             <div>
-              <p className="typingLessonKicker">Academia de Digitação</p>
               <h1 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">
                 Cursos de Digitação
               </h1>
               <p className="text-gray-500 dark:text-gray-400 text-sm mt-2 font-medium">
-                Meta para aprovação: Mínimo de{" "}
-                <span className="font-bold text-gray-700 dark:text-gray-300">
-                  {passMinWpm} PPM
-                </span>{" "}
-                e{" "}
-                <span className="font-bold text-gray-700 dark:text-gray-300">
-                  {passMinAccuracy}%
-                </span>{" "}
-                de Precisão.
+                Meta para aprovação: mínimo de {passMinWpm} PPM e{" "}
+                {passMinAccuracy}% de precisão.
               </p>
             </div>
-            <div className="typingLessonProgressCard">
+            <div className="typingLessonProgress">
               <strong>
-                {completedLessons.length} / {TYPING_LESSONS.length} Concluídas
+                {completedLessons.length} / {TYPING_LESSONS.length} concluídas
               </strong>
               <div className="typingLessonProgressTrack" aria-hidden="true">
                 <i
@@ -1408,16 +1400,13 @@ export const TypingApp = ({ standalone = false }) => {
                       Progresso
                     </span>
                   </div>
-                  <div
-                    className={`typingComboMeter ${combo >= 8 ? "isHot" : ""}`}
-                  >
-                    <span>Combo</span>
-                    <strong>x{combo}</strong>
-                    <i
-                      style={{
-                        width: `${Math.min(100, (combo / 24) * 100)}%`,
-                      }}
-                    />
+                  <div className="typingHudChip">
+                    <span className="text-lg md:text-xl font-bold text-amber-600 dark:text-amber-400 font-mono leading-none">
+                      x{combo}
+                    </span>
+                    <span className="text-[9px] md:text-[10px] uppercase font-bold text-gray-400 dark:text-gray-500 mt-1">
+                      Combo
+                    </span>
                   </div>
                 </div>
               </div>
@@ -1981,9 +1970,9 @@ export const TypingApp = ({ standalone = false }) => {
                   ? "Ranking Global de Digitação"
                   : "Ranking da Turma"
               }
-              subtitle="Pontos, lições, velocidade e precisão das lições concluídas."
+              subtitle="Pontos, lições, velocidade e precisão."
               loading={loadingRanking}
-              theme="gold"
+              tone="light"
               emptyMessage={
                 rankingTab === "turma" &&
                 !(user?.turmaId || user?.turma_id) &&

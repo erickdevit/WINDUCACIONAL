@@ -8,10 +8,10 @@ import { render, screen } from "@testing-library/react";
 import { GameRankingBoard } from "../src/components/shared/GameRankingBoard";
 
 describe("GameRankingBoard", () => {
-  it("mostra o pódio, destaca o jogador atual e lista o restante", () => {
+  it("mostra os três primeiros e lista o restante sem repetir o pódio", () => {
     render(
       <GameRankingBoard
-        title="Hall da Fama"
+        title="Ranking"
         entries={[
           {
             id: "1",
@@ -26,11 +26,12 @@ describe("GameRankingBoard", () => {
       />
     );
 
-    expect(screen.getAllByText("Ana Souza").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Bruno Lima").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Você").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Diego Alves").length).toBeGreaterThan(0);
-    expect(screen.getByText("Campeão")).toBeTruthy();
+    expect(screen.getByText("Ana Souza")).toBeTruthy();
+    expect(screen.getByText("Bruno Lima")).toBeTruthy();
+    expect(screen.getByText("Você")).toBeTruthy();
+    expect(screen.getByText("Diego Alves")).toBeTruthy();
+    expect(screen.getByText("1º")).toBeTruthy();
+    expect(screen.queryByText("Campeão")).toBeNull();
   });
 
   it("mostra a mensagem vazia quando não há pontuação", () => {

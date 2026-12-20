@@ -995,8 +995,8 @@ export const TypingSpaceGame = ({
       )}
         <GameRankingBoard
           title="Ranking da Defesa Orbital"
-          subtitle="Pontuação, missões, PPM e precisão do game solo."
-          theme="space"
+          subtitle="Pontuação, missões, PPM e precisão."
+          tone="light"
           loading={loadingScores}
           emptyMessage="Nenhuma missão registrada neste game."
           entries={(scores[rankingTab] || []).map((item, index) => {

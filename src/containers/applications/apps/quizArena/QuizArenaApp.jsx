@@ -434,8 +434,8 @@ function QuizArenaView({ visible }) {
                       ? "Ranking da Turma"
                       : "Ranking Global"
                   }
-                  subtitle="Pontos, partidas e primeiros lugares da Arena."
-                  theme="quiz"
+                  subtitle="Pontos, partidas e primeiros lugares."
+                  tone="dark"
                   emptyMessage="Nenhum ranking registrado ainda."
                   entries={(rankingTab === "turma"
                     ? rankings.turmaRankings
@@ -710,11 +710,6 @@ function QuizPodiumView({ leaderboard, onLeave }) {
 
   return (
     <div className="podiumContainer">
-      <img
-        src="/img/games/ranking-trophy-banner.jpg"
-        alt=""
-        className="podiumTrophyArt"
-      />
       <h2>Pódio Final da Arena</h2>
 
       <div className="podiumStage">

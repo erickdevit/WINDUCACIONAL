@@ -2164,10 +2164,10 @@
   }
 
   .rankingsTableContainer {
-    background: rgba(30, 41, 59, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: transparent;
+    border: 0;
     border-radius: 14px;
-    overflow: hidden;
+    overflow: visible;
 
     table {
       width: 100%;

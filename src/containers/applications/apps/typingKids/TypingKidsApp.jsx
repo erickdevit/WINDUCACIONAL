@@ -246,7 +246,7 @@ export const TypingKidsApp = () => {
               className={`px-4 py-2 text-sm font-bold rounded transition-colors ${
                 view === "menu"
                   ? "bg-[#ffcc02] text-black"
-                  : "bg-gray-900 text-white hover:bg-gray-800"
+                  : "bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700"
               }`}
               onClick={() => setView("menu")}
             >
@@ -256,7 +256,7 @@ export const TypingKidsApp = () => {
               className={`px-4 py-2 text-sm font-bold rounded transition-colors ${
                 view === "ranking"
                   ? "bg-[#ffcc02] text-black"
-                  : "bg-gray-900 text-white hover:bg-gray-800"
+                  : "bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700"
               }`}
               onClick={() => setView("ranking")}
             >
@@ -266,7 +266,7 @@ export const TypingKidsApp = () => {
               className={`px-4 py-2 text-sm font-bold rounded transition-colors ${
                 view.startsWith("games")
                   ? "bg-[#ffcc02] text-black"
-                  : "bg-gray-900 text-white hover:bg-gray-800"
+                  : "bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700"
               }`}
               onClick={() => setView("games-solo")}
             >
@@ -278,7 +278,7 @@ export const TypingKidsApp = () => {
                   className={`px-3 py-1.5 text-xs font-bold rounded-md tracking-wider transition-colors ${
                     view === "games-solo"
                       ? "bg-[#ffcc02] text-black"
-                      : "bg-gray-800 text-white hover:bg-gray-700"
+                      : "bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700"
                   }`}
                   onClick={() => setView("games-solo")}
                 >
@@ -288,7 +288,7 @@ export const TypingKidsApp = () => {
                   className={`px-3 py-1.5 text-xs font-bold rounded-md tracking-wider transition-colors ${
                     view === "games-pvp"
                       ? "bg-[#ffcc02] text-black"
-                      : "bg-gray-800 text-white hover:bg-gray-700"
+                      : "bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700"
                   }`}
                   onClick={() => setView("games-pvp")}
                 >
@@ -298,7 +298,7 @@ export const TypingKidsApp = () => {
                   className={`px-3 py-1.5 text-xs font-bold rounded-md tracking-wider transition-colors ${
                     view === "games-pvp-scores"
                       ? "bg-[#ffcc02] text-black"
-                      : "bg-gray-800 text-white hover:bg-gray-700"
+                      : "bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700"
                   }`}
                   onClick={() => setView("games-pvp-scores")}
                 >
@@ -308,7 +308,7 @@ export const TypingKidsApp = () => {
                   className={`px-3 py-1.5 text-xs font-bold rounded-md tracking-wider transition-colors ${
                     view === "games-scores"
                       ? "bg-[#ffcc02] text-black"
-                      : "bg-gray-800 text-white hover:bg-gray-700"
+                      : "bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700"
                   }`}
                   onClick={() => setView("games-scores")}
                 >
@@ -321,7 +321,7 @@ export const TypingKidsApp = () => {
                 className={`px-3 py-2 text-sm font-bold rounded transition-colors flex items-center justify-center ${
                   view === "config"
                     ? "bg-[#ffcc02] text-black"
-                    : "bg-gray-900 text-white hover:bg-gray-800"
+                    : "bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700"
                 }`}
                 onClick={() => setView("config")}
                 title="Configurações"
@@ -333,12 +333,12 @@ export const TypingKidsApp = () => {
           </div>
 
           {view === "ranking" && (
-            <div className="absolute left-1/2 -translate-x-1/2 flex bg-gray-900 dark:bg-black rounded-lg p-1">
+            <div className="flex bg-gray-200 dark:bg-gray-800 rounded-lg p-1">
               <button
                 className={`px-4 py-1.5 text-sm font-bold rounded-md transition-all ${
                   rankingTab === "global"
                     ? "bg-[#ffcc02] text-black"
-                    : "bg-transparent text-white hover:bg-gray-700"
+                    : "bg-transparent text-gray-700 dark:text-gray-200 hover:bg-white/70"
                 }`}
                 onClick={() => setRankingTab("global")}
               >
@@ -348,7 +348,7 @@ export const TypingKidsApp = () => {
                 className={`px-4 py-1.5 text-sm font-bold rounded-md transition-all ${
                   rankingTab === "turma"
                     ? "bg-[#ffcc02] text-black"
-                    : "bg-transparent text-white hover:bg-gray-700"
+                    : "bg-transparent text-gray-700 dark:text-gray-200 hover:bg-white/70"
                 }`}
                 onClick={() => setRankingTab("turma")}
               >
@@ -374,21 +374,19 @@ export const TypingKidsApp = () => {
         {/* MENU VIEW */}
         {view === "menu" && (
           <div className="max-w-6xl mx-auto p-10 animate-fade-in pb-20">
-            <div className="typingKidsHero mb-8">
-              <TypingKidsMascot size={92} />
+            <div className="typingKidsHeader mb-8">
+              <TypingKidsMascot size={64} />
               <div>
-                <p className="typingKidsKicker">Aventura de digitação</p>
                 <h1 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">
                   Cursos de Digitação Kids
                 </h1>
                 <p className="text-gray-500 dark:text-gray-400 text-sm mt-2 font-medium">
-                  Cada acerto move o personagem pelas plataformas. Erros reduzem
-                  vidas e podem derrubar o aluno no obstáculo.
+                  Cada acerto move o personagem. Os erros reduzem vidas.
                 </p>
               </div>
-              <div className="typingKidsProgressBadge">
+              <div className="typingKidsProgress">
                 {engine.completedLessons.length} / {TYPING_LESSONS.length}{" "}
-                Concluídas
+                concluídas
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
@@ -408,12 +406,6 @@ export const TypingKidsApp = () => {
                         : "bg-white border-blue-200 hover:border-blue-400 hover:scale-105 dark:bg-gray-800 dark:border-gray-700"
                     }`}
                   >
-                    <div className="typingKidsWorldArt mb-4">
-                      <TypingKidsMascot
-                        size={58}
-                        mood={isLocked ? "sad" : isCompleted ? "happy" : "focus"}
-                      />
-                    </div>
                     <div className="text-sm text-gray-500 dark:text-gray-400 font-bold uppercase tracking-widest mb-1">
                       Mundo {i + 1}
                     </div>
@@ -460,8 +452,7 @@ export const TypingKidsApp = () => {
             )}
               <GameRankingBoard
                 title="Ranking dos Heróis"
-                subtitle="Os melhores digitadores da aventura Kids."
-                theme="kids"
+                tone="light"
                 loading={loadingRanking}
                 emptyMessage="Nenhum herói registrou pontos ainda."
                 entries={(rankingTab === "global"
