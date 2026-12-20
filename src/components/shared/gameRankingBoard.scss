@@ -1,0 +1,348 @@
+.gameRankingBoard {
+  --rank-accent: #f5c518;
+  --rank-accent-2: #fb923c;
+  --rank-bg: #10131c;
+  --rank-card: rgba(18, 24, 38, 0.92);
+  --rank-text: #f8fafc;
+  --rank-muted: #94a3b8;
+  --rank-line: rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid var(--rank-line);
+  background:
+    radial-gradient(circle at 12% 0%, rgba(245, 197, 24, 0.18), transparent 42%),
+    radial-gradient(circle at 90% 10%, rgba(99, 102, 241, 0.16), transparent 38%),
+    var(--rank-bg);
+  color: var(--rank-text);
+  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.28);
+  overflow: visible;
+}
+
+.gameRankingBoard.theme-kids {
+  --rank-accent: #fbbf24;
+  --rank-accent-2: #38bdf8;
+  --rank-bg: #12203a;
+}
+
+.gameRankingBoard.theme-arcade {
+  --rank-accent: #a78bfa;
+  --rank-accent-2: #f59e0b;
+  --rank-bg: #0b1020;
+}
+
+.gameRankingBoard.theme-quiz {
+  --rank-accent: #f472b6;
+  --rank-accent-2: #818cf8;
+  --rank-bg: #1a1030;
+}
+
+.gameRankingBoard.theme-space {
+  --rank-accent: #38bdf8;
+  --rank-accent-2: #facc15;
+  --rank-bg: #07111f;
+}
+
+.gameRankingHero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px 24px 0 0;
+  min-height: 168px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px;
+}
+
+.gameRankingBanner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+  filter: saturate(1.15);
+}
+
+.gameRankingHero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 10, 18, 0.15), rgba(8, 10, 18, 0.88));
+}
+
+.gameRankingHeroCopy,
+.gameRankingHero > *:not(.gameRankingBanner) {
+  position: relative;
+  z-index: 1;
+}
+
+.gameRankingKicker {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rank-accent);
+}
+
+.gameRankingHeroCopy h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-weight: 900;
+}
+
+.gameRankingHeroCopy p:last-child {
+  margin: 6px 0 0;
+  color: #e2e8f0;
+  font-size: 0.92rem;
+}
+
+.gameRankingEmpty,
+.gameRankingLoader {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--rank-muted);
+  font-weight: 700;
+}
+
+.gameRankingPodium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 18px 20px 24px;
+  align-items: end;
+}
+
+.gameRankingPodiumCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 16px 12px 18px;
+  border-radius: 20px;
+  background: var(--rank-card);
+  border: 1px solid var(--rank-line);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.22);
+}
+
+.gameRankingPodiumCard.isPlace1 {
+  order: 2;
+  transform: translateY(-10px);
+  border-color: rgba(245, 197, 24, 0.55);
+  box-shadow: 0 0 0 1px rgba(245, 197, 24, 0.25), 0 18px 40px rgba(245, 197, 24, 0.16);
+}
+
+.gameRankingPodiumCard.isPlace2 {
+  order: 1;
+}
+
+.gameRankingPodiumCard.isPlace3 {
+  order: 3;
+}
+
+.gameRankingPodiumCard.isMe,
+.gameRankingRow.isMe {
+  outline: 2px solid var(--rank-accent);
+}
+
+.gameRankingMedal {
+  width: 42px;
+  height: 42px;
+}
+
+.gameRankingMedal circle,
+.gameRankingMedal path {
+  fill: #cbd5e1;
+}
+
+.gameRankingMedal.isPlace1 circle,
+.gameRankingMedal.isPlace1 path {
+  fill: #f5c518;
+}
+
+.gameRankingMedal.isPlace2 circle,
+.gameRankingMedal.isPlace2 path {
+  fill: #cbd5e1;
+}
+
+.gameRankingMedal.isPlace3 circle,
+.gameRankingMedal.isPlace3 path {
+  fill: #d97706;
+}
+
+.gameRankingMedal text {
+  fill: #111827;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.gameRankingAvatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--rank-accent), var(--rank-accent-2));
+  color: #111827;
+}
+
+.gameRankingAvatar.isSmall {
+  width: 36px;
+  height: 36px;
+  font-size: 12px;
+}
+
+.gameRankingName {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.98rem;
+}
+
+.gameRankingPodiumCard {
+  min-width: 0;
+}
+
+.gameRankingName em,
+.gameRankingRowMain em {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--rank-accent);
+  color: #111827;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.gameRankingPlace {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rank-muted);
+  font-weight: 800;
+}
+
+.gameRankingScore b,
+.gameRankingRowScore b {
+  display: block;
+  font-size: 1.4rem;
+  color: var(--rank-accent);
+}
+
+.gameRankingScore small,
+.gameRankingRowScore small {
+  color: var(--rank-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+
+.gameRankingMiniStats {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.gameRankingMiniStats li {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 11px;
+  color: #e2e8f0;
+}
+
+.gameRankingMiniStats strong {
+  margin-left: 4px;
+}
+
+.gameRankingList {
+  list-style: none;
+  margin: 0;
+  padding: 0 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: min(52vh, 520px);
+  overflow: auto;
+}
+
+.gameRankingRow {
+  display: grid;
+  grid-template-columns: 42px 36px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid transparent;
+}
+
+.gameRankingRow.isPodium {
+  background: rgba(245, 197, 24, 0.08);
+}
+
+.gameRankingRowPlace {
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  color: var(--rank-muted);
+}
+
+.gameRankingRowPlace .gameRankingMedal {
+  width: 28px;
+  height: 28px;
+}
+
+.gameRankingRowMain {
+  min-width: 0;
+}
+
+.gameRankingRowMain strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gameRankingRowStats {
+  display: block;
+  color: var(--rank-muted);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gameRankingRowScore {
+  text-align: right;
+}
+
+@media (max-width: 760px) {
+  .gameRankingPodium {
+    grid-template-columns: 1fr;
+  }
+
+  .gameRankingPodiumCard.isPlace1,
+  .gameRankingPodiumCard.isPlace2,
+  .gameRankingPodiumCard.isPlace3 {
+    order: 0;
+    transform: none;
+  }
+
+  .gameRankingRow {
+    grid-template-columns: 32px 32px 1fr auto;
+  }
+}

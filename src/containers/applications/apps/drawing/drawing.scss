@@ -842,7 +842,34 @@
   animation: drawingFadeIn .22s ease-out;
 }
 
+.drawingWinnerBurst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.drawingWinnerBurst i {
+  position: absolute;
+  top: -8px;
+  left: calc(8% + (var(--burst-index) * 6%));
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  background: hsl(calc(var(--burst-index) * 28), 90%, 58%);
+  animation: drawingWinnerFall 1.4s ease-in forwards;
+  animation-delay: calc(var(--burst-index) * 40ms);
+}
+
+@keyframes drawingWinnerFall {
+  to {
+    transform: translateY(220px) rotate(220deg);
+    opacity: 0;
+  }
+}
+
 .drawingResultModal {
+  position: relative;
   width: 100%;
   max-width: 480px;
   border-radius: 20px;

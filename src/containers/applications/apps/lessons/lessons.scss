@@ -759,6 +759,44 @@
     }
   }
 
+  .studentProgressHero {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0 0 18px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #eef2ff, #fff7ed);
+    border: 1px solid #e0e7ff;
+  }
+
+  .studentProgressHero span {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6366f1;
+  }
+
+  .studentProgressHero strong {
+    font-size: 18px;
+    color: #1e1b4b;
+  }
+
+  .studentProgressTrack {
+    height: 10px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+  }
+
+  .studentProgressTrack i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #6366f1, #f59e0b);
+  }
+
   .lessonsLoading {
     position: sticky;
     bottom: 14px;

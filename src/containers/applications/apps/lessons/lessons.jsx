@@ -458,6 +458,31 @@ export const Lessons = () => {
             </>
           ) : (
             <>
+              <section className="studentProgressHero" aria-label="Progresso das lições">
+                <div>
+                  <span>Jornada da turma</span>
+                  <strong>
+                    {lessons.filter((lesson) => lesson.completed).length} de{" "}
+                    {lessons.length} concluídas
+                  </strong>
+                </div>
+                <div className="studentProgressTrack" aria-hidden="true">
+                  <i
+                    style={{
+                      width: `${
+                        lessons.length
+                          ? Math.round(
+                              (lessons.filter((lesson) => lesson.completed)
+                                .length /
+                                lessons.length) *
+                                100
+                            )
+                          : 0
+                      }%`,
+                    }}
+                  />
+                </div>
+              </section>
               <nav
                 className="studentLessonFilters"
                 aria-label="Filtros de lições"

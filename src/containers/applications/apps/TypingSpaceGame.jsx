@@ -19,7 +19,8 @@ import {
   readTypingGameScores,
   writeTypingGameScore,
 } from "./typingGameData";
-import { TypingRankingScrollArea } from "./TypingRankingScrollArea";
+import { GameRankingBoard } from "../../../components/shared/GameRankingBoard";
+import { getProjectileSprite } from "./projectileSprites";
 
 const COLUMN_X = [15, 32, 50, 68, 85];
 const SPAWN_INTERVAL = 5;
@@ -706,6 +707,7 @@ export const TypingSpaceGame = ({
         ))}
 
         {shots.map((shot) => {
+          const projectile = getProjectileSprite();
           return (
             <div
               key={shot.id}
@@ -719,6 +721,13 @@ export const TypingSpaceGame = ({
               }}
               aria-hidden="true"
             >
+              <img
+                src={projectile.src}
+                alt=""
+                className="typingSpaceShotSprite"
+                width={projectile.renderWidth}
+                height={projectile.renderHeight}
+              />
               <span className="typingSpaceShotCore" />
               <span className="typingSpaceShotGlow" />
             </div>
@@ -968,7 +977,7 @@ export const TypingSpaceGame = ({
   );
 
   const renderScores = () => (
-    <div className="max-w-4xl mx-auto p-6 md:p-10 animate-fade-in pb-20">
+    <div className="max-w-5xl mx-auto p-6 md:p-10 animate-fade-in pb-20">
       {rankingTab === "turma" && isProfessor && turmas.length > 0 && (
         <div className="mb-6 flex justify-end">
           <select
@@ -984,85 +993,35 @@ export const TypingSpaceGame = ({
           </select>
         </div>
       )}
-      {loadingScores ? (
-        <div className="flex justify-center items-center min-h-[280px] text-[#ffcc02]">
-          <Icon fafa="spinner" width={32} className="animate-spin" />
-        </div>
-      ) : scores[rankingTab].length === 0 ? (
-        <div className="bg-white dark:bg-[#18181b] border border-gray-200 dark:border-gray-800 rounded-xl p-12 text-center text-gray-500 font-medium shadow-sm">
-          Nenhuma missão registrada neste game.
-        </div>
-      ) : (
-        <div className="bg-white dark:bg-[#18181b] border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden shadow-sm">
-          <TypingRankingScrollArea variant="game">
-            <table className="w-full text-left">
-              <thead className="text-xs uppercase text-gray-400 bg-gray-50 dark:bg-[#18181b] border-b border-gray-200 dark:border-gray-800 sticky top-0 z-10">
-                <tr>
-                  <th className="px-6 py-3 w-16 text-center">Pos</th>
-                  <th className="px-6 py-3">Usuário</th>
-                  <th className="px-6 py-3 text-right">Pontos</th>
-                  <th className="px-6 py-3 hidden sm:table-cell text-right">
-                    Missões
-                  </th>
-                  <th className="px-6 py-3 text-right">PPM</th>
-                  <th className="px-6 py-3 text-right">Precisão</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100 dark:divide-gray-800/60">
-                {scores[rankingTab].map((item, index) => {
-                  const isMe =
-                    item.user_id === user.id ||
-                    item.name === (user.name || user.username);
-                  return (
-                    <tr
-                      key={item.user_id || item.id || index}
-                      className={`hover:bg-gray-50/50 dark:hover:bg-[#202024] transition-colors ${
-                        isMe ? "bg-[#ffcc02]/20" : ""
-                      }`}
-                    >
-                      <td className="px-6 py-4 text-center">
-                        {index === 0 ? (
-                          <span className="text-xl">🥇</span>
-                        ) : index === 1 ? (
-                          <span className="text-xl">🥈</span>
-                        ) : index === 2 ? (
-                          <span className="text-xl">🥉</span>
-                        ) : (
-                          <span className="font-bold text-gray-400 dark:text-gray-500">
-                            {index + 1}
-                          </span>
-                        )}
-                      </td>
-                      <td className="px-6 py-4 font-bold text-gray-900 dark:text-gray-100">
-                        {item.name ||
-                          item.missionTitle ||
-                          `Registro ${index + 1}`}
-                        {isMe && (
-                          <span className="ml-2 text-[10px] bg-[#ffcc02] text-black px-2 py-0.5 rounded uppercase">
-                            Você
-                          </span>
-                        )}
-                      </td>
-                      <td className="px-6 py-4 text-right font-mono font-black text-[#ffcc02]">
-                        {item.points || item.score || 0}
-                      </td>
-                      <td className="px-6 py-4 hidden sm:table-cell text-right text-gray-500 dark:text-gray-400 font-bold">
-                        {item.missions_completed || 1}
-                      </td>
-                      <td className="px-6 py-4 text-right text-gray-600 dark:text-gray-300 font-black">
-                        {item.best_wpm || item.wpm || 0}
-                      </td>
-                      <td className="px-6 py-4 text-right text-gray-600 dark:text-gray-300 font-black">
-                        {Math.floor(item.best_accuracy || item.accuracy || 0)}%
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </TypingRankingScrollArea>
-        </div>
-      )}
+        <GameRankingBoard
+          title="Ranking da Defesa Orbital"
+          subtitle="Pontuação, missões, PPM e precisão do game solo."
+          theme="space"
+          loading={loadingScores}
+          emptyMessage="Nenhuma missão registrada neste game."
+          entries={(scores[rankingTab] || []).map((item, index) => {
+            const isMe =
+              item.user_id === user.id ||
+              item.name === (user.name || user.username);
+            return {
+              id: item.user_id || item.id || index,
+              name:
+                item.name || item.missionTitle || `Registro ${index + 1}`,
+              isMe,
+              score: item.points || item.score || 0,
+              stats: [
+                { label: "Missões", value: item.missions_completed || 1 },
+                { label: "PPM", value: item.best_wpm || item.wpm || 0 },
+                {
+                  label: "Precisão",
+                  value: `${Math.floor(
+                    item.best_accuracy || item.accuracy || 0
+                  )}%`,
+                },
+              ],
+            };
+          })}
+        />
     </div>
   );
 

@@ -17,7 +17,7 @@ import {
   normalizeTypingInputValue,
   resolveDeadKeyMarkFromEvent,
 } from "../typingInput";
-import { TypingRankingScrollArea } from "../TypingRankingScrollArea";
+import { GameRankingBoard } from "../../../../components/shared/GameRankingBoard";
 import { TypingSpaceGame } from "../TypingSpaceGame";
 import { TypingPvpGame } from "../TypingPvpGame";
 import { TypingDifficultyAssignmentPanel } from "../TypingDifficultyAssignmentPanel";
@@ -25,6 +25,22 @@ import TypingKeyboard from "./TypingKeyboard";
 import { TypingLessonResetSection } from "./TypingLessonResetSection";
 import { TypingTextsView } from "./TypingTextsView";
 import { TypingWordSheet } from "./TypingWordSheet";
+
+const mapTypingLessonRanking = (list, currentName) =>
+  (list || []).map((item, index) => ({
+    id: item.user_id || item.id || `${item.name}-${index}`,
+    name: item.name,
+    isMe: Boolean(currentName && item.name === currentName),
+    score: item.points || 0,
+    stats: [
+      { label: "Lições", value: item.lessons_completed || 0 },
+      { label: "PPM", value: item.best_wpm || 0 },
+      {
+        label: "Precisão",
+        value: `${Math.floor(item.best_accuracy || 0)}%`,
+      },
+    ],
+  }));
 
 const COMBO_REWARDS = {
   8: "Aquecendo",
@@ -960,7 +976,7 @@ export const TypingApp = ({ standalone = false }) => {
 
   const appScreenTop =
     view === "lesson" || view === "text-practice" ? null : (
-      <div className="flex items-center justify-between px-8 py-4 border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-[#18181b] z-10">
+      <div className="typingArenaTopBar flex items-center justify-between px-8 py-4 border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-[#18181b] z-10">
         <div className="flex space-x-2">
           <button
             className={`px-4 py-2 text-sm font-bold rounded-lg transition-colors ${
@@ -1108,9 +1124,10 @@ export const TypingApp = ({ standalone = false }) => {
   const innerContent = (
     <div onClick={handleFocus}>
       {view === "menu" && (
-        <div className="max-w-6xl mx-auto p-10 animate-fade-in pb-20">
-          <div className="mb-8 border-b border-gray-200 dark:border-gray-800 pb-6 flex flex-col md:flex-row md:items-end justify-between">
+        <div className="typingLessonHub max-w-6xl mx-auto p-10 animate-fade-in pb-20">
+          <div className="typingLessonHero mb-8">
             <div>
+              <p className="typingLessonKicker">Academia de Digitação</p>
               <h1 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">
                 Cursos de Digitação
               </h1>
@@ -1126,8 +1143,21 @@ export const TypingApp = ({ standalone = false }) => {
                 de Precisão.
               </p>
             </div>
-            <div className="mt-4 md:mt-0 text-sm font-bold text-green-600 dark:text-green-500 bg-green-50 dark:bg-green-900/10 px-3 py-1.5 rounded-lg border border-green-200 dark:border-green-800/50">
-              {completedLessons.length} / {TYPING_LESSONS.length} Concluídas
+            <div className="typingLessonProgressCard">
+              <strong>
+                {completedLessons.length} / {TYPING_LESSONS.length} Concluídas
+              </strong>
+              <div className="typingLessonProgressTrack" aria-hidden="true">
+                <i
+                  style={{
+                    width: `${Math.round(
+                      (completedLessons.length /
+                        Math.max(1, TYPING_LESSONS.length)) *
+                        100
+                    )}%`,
+                  }}
+                />
+              </div>
             </div>
           </div>
 
@@ -1165,7 +1195,7 @@ export const TypingApp = ({ standalone = false }) => {
                           Lição {i + 1}
                           {isLocked && (
                             <Icon
-                              fafa="lock"
+                              fafa="faLock"
                               width={10}
                               className="ml-2 text-gray-400 dark:text-gray-500"
                             />
@@ -1173,7 +1203,7 @@ export const TypingApp = ({ standalone = false }) => {
                         </span>
                         {isCompleted && (
                           <span className="bg-green-500 text-white text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded flex items-center">
-                            <Icon fafa="check" width={10} className="mr-1" />
+                            <Icon fafa="faCheck" width={10} className="mr-1" />
                             Concluída
                           </span>
                         )}
@@ -1329,9 +1359,9 @@ export const TypingApp = ({ standalone = false }) => {
                 </div>
               </div>
 
-              <div className="text-center flex justify-center gap-4 flex-grow">
-                <div className="flex gap-4 md:gap-6 items-center">
-                  <div className="flex flex-col items-center">
+              <div className="typingLessonHud text-center flex justify-center gap-4 flex-grow">
+                <div className="flex gap-3 md:gap-4 items-center flex-wrap justify-center">
+                  <div className="typingHudChip">
                     <span className="text-lg md:text-xl font-bold text-blue-600 dark:text-blue-400 font-mono leading-none">
                       {formatTime(elapsedMs)}
                     </span>
@@ -1339,8 +1369,7 @@ export const TypingApp = ({ standalone = false }) => {
                       Tempo
                     </span>
                   </div>
-                  <div className="w-px h-6 bg-gray-200 dark:bg-gray-800"></div>
-                  <div className="flex flex-col items-center">
+                  <div className="typingHudChip">
                     <span
                       className={`text-lg md:text-xl font-bold font-mono leading-none ${
                         displayWpm >= passMinWpm
@@ -1354,8 +1383,7 @@ export const TypingApp = ({ standalone = false }) => {
                       PPM
                     </span>
                   </div>
-                  <div className="w-px h-6 bg-gray-200 dark:bg-gray-800"></div>
-                  <div className="flex flex-col items-center">
+                  <div className="typingHudChip">
                     <span
                       className={`text-lg md:text-xl font-bold font-mono leading-none ${
                         accuracy >= passMinAccuracy
@@ -1369,8 +1397,7 @@ export const TypingApp = ({ standalone = false }) => {
                       Precisão
                     </span>
                   </div>
-                  <div className="w-px h-6 bg-gray-200 dark:bg-gray-800 hidden sm:block"></div>
-                  <div className="flex flex-col items-center hidden sm:flex">
+                  <div className="typingHudChip hidden sm:flex">
                     <span className="text-lg md:text-xl font-bold text-purple-600 dark:text-purple-400 font-mono leading-none">
                       {userInput.length}
                       <span className="text-sm opacity-50">
@@ -1380,6 +1407,17 @@ export const TypingApp = ({ standalone = false }) => {
                     <span className="text-[9px] md:text-[10px] uppercase font-bold text-gray-400 dark:text-gray-500 mt-1">
                       Progresso
                     </span>
+                  </div>
+                  <div
+                    className={`typingComboMeter ${combo >= 8 ? "isHot" : ""}`}
+                  >
+                    <span>Combo</span>
+                    <strong>x{combo}</strong>
+                    <i
+                      style={{
+                        width: `${Math.min(100, (combo / 24) * 100)}%`,
+                      }}
+                    />
                   </div>
                 </div>
               </div>
@@ -1421,7 +1459,7 @@ export const TypingApp = ({ standalone = false }) => {
             {focusLost && !finished && (
               <div className="absolute inset-0 z-20 flex items-center justify-center bg-white/80 dark:bg-[#121212]/80 cursor-pointer">
                 <div className="bg-gray-100 dark:bg-gray-800 px-6 py-3 rounded-full text-gray-600 dark:text-gray-300 font-bold flex items-center shadow-sm">
-                  <Icon fafa="mouse-pointer" width={14} className="mr-3" />
+                  <Icon fafa="faMousePointer" width={14} className="mr-3" />
                   Clique aqui para continuar a lição
                 </div>
               </div>
@@ -1463,7 +1501,7 @@ export const TypingApp = ({ standalone = false }) => {
                     passed ? "isPass" : "isFail"
                   }`}
                 >
-                  <Icon fafa={passed ? "check" : "times"} width={28} />
+                  <Icon fafa={passed ? "faCheck" : "faTimes"} width={28} />
                 </div>
 
                 <h3 className="text-2xl font-black text-gray-950 dark:text-white mb-2">
@@ -1918,191 +1956,48 @@ export const TypingApp = ({ standalone = false }) => {
       )}
 
       {view === "ranking" && (
-        <div className="max-w-4xl mx-auto p-6 md:p-10 animate-fade-in pb-20">
-          {loadingRanking ? (
-            <div className="flex justify-center items-center min-h-[280px] text-[#ffcc02]">
-              <Icon fafa="spinner" width={32} className="animate-spin" />
-            </div>
-          ) : (
-            <div className="bg-white dark:bg-[#18181b] border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden shadow-sm">
-              {rankingTab === "global" ? (
-                <TypingRankingScrollArea variant="normal">
-                  <table className="w-full text-left">
-                    <thead className="text-xs uppercase text-gray-400 bg-gray-50 dark:bg-[#18181b] border-b border-gray-200 dark:border-gray-800 sticky top-0 z-10">
-                      <tr>
-                        <th className="px-6 py-3 w-16 text-center">Pos</th>
-                        <th className="px-6 py-3">Usuário</th>
-                        <th className="px-6 py-3 text-right">Pontos</th>
-                        <th className="px-6 py-3 text-right">Lições</th>
-                        <th className="px-6 py-3 text-right">PPM</th>
-                        <th className="px-6 py-3 text-right">Precisão</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
-                      {ranking.global.length === 0 ? (
-                        <tr>
-                          <td
-                            colSpan="6"
-                            className="p-12 text-center text-gray-500 dark:text-gray-400 font-medium"
-                          >
-                            Nenhum recorde registrado.
-                          </td>
-                        </tr>
-                      ) : (
-                        ranking.global.map((item, i) => {
-                          const isMe = Boolean(
-                            user?.username && item.name === user.username
-                          );
-                          return (
-                            <tr
-                              key={i}
-                              className={`hover:bg-gray-50 dark:hover:bg-[#202024] ${
-                                isMe ? "bg-[#ffcc02]/20" : ""
-                              }`}
-                            >
-                              <td className="px-6 py-4 text-center">
-                                {i === 0 ? (
-                                  <span className="text-xl">🥇</span>
-                                ) : i === 1 ? (
-                                  <span className="text-xl">🥈</span>
-                                ) : i === 2 ? (
-                                  <span className="text-xl">🥉</span>
-                                ) : (
-                                  <span className="font-bold text-gray-400 dark:text-gray-500">
-                                    {i + 1}
-                                  </span>
-                                )}
-                              </td>
-                              <td className="px-6 py-4 font-bold text-gray-900 dark:text-gray-100">
-                                {item.name}
-                                {isMe && (
-                                  <span className="ml-2 text-[10px] bg-[#ffcc02] text-black px-2 py-0.5 rounded uppercase">
-                                    Você
-                                  </span>
-                                )}
-                              </td>
-                              <td className="px-6 py-4 text-right font-mono font-black text-[#ffcc02] dark:text-[#ffcc02]">
-                                {item.points || 0}
-                              </td>
-                              <td className="px-6 py-4 text-right font-mono font-bold text-gray-700 dark:text-gray-300">
-                                {item.lessons_completed || 0}
-                              </td>
-                              <td className="px-6 py-4 text-right font-mono font-bold text-gray-900 dark:text-gray-100">
-                                {item.best_wpm || 0}
-                              </td>
-                              <td className="px-6 py-4 text-right font-mono text-gray-500 dark:text-gray-400">
-                                {Math.floor(item.best_accuracy || 0)}%
-                              </td>
-                            </tr>
-                          );
-                        })
-                      )}
-                    </tbody>
-                  </table>
-                </TypingRankingScrollArea>
-              ) : (
-                <div className="p-0">
-                  {isStaff && turmas.length > 0 && (
-                    <div className="px-6 py-3 bg-gray-50 dark:bg-[#18181b] border-b border-gray-200 dark:border-gray-800 flex items-center justify-between">
-                      <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                        Visualizar Turma:
-                      </span>
-                      <select
-                        className="text-xs bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded px-2 py-1 outline-none text-gray-900 dark:text-gray-100"
-                        value={selectedTurmaId}
-                        onChange={(e) => setSelectedTurmaId(e.target.value)}
-                      >
-                        {turmas.map((t) => (
-                          <option key={t.id} value={t.id}>
-                            {t.nome}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  )}
-                  <TypingRankingScrollArea variant="normal">
-                    <table className="w-full text-left">
-                      <thead className="text-xs uppercase text-gray-400 bg-gray-50 dark:bg-[#18181b] border-b border-gray-200 dark:border-gray-800 sticky top-0 z-10">
-                        <tr>
-                          <th className="px-6 py-3 w-16 text-center">Pos</th>
-                          <th className="px-6 py-3">Usuário</th>
-                          <th className="px-6 py-3 text-right">Pontos</th>
-                          <th className="px-6 py-3 text-right">Lições</th>
-                          <th className="px-6 py-3 text-right">PPM</th>
-                          <th className="px-6 py-3 text-right">Precisão</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
-                        {!(user?.turmaId || user?.turma_id) && !isStaff ? (
-                          <tr>
-                            <td
-                              colSpan="6"
-                              className="p-12 text-center text-gray-500 dark:text-gray-400 font-medium"
-                            >
-                              Você não está vinculado a uma turma.
-                            </td>
-                          </tr>
-                        ) : ranking.turma.length === 0 ? (
-                          <tr>
-                            <td
-                              colSpan="6"
-                              className="p-12 text-center text-gray-500 dark:text-gray-400 font-medium"
-                            >
-                              Sua turma ainda não tem recordes. Seja o primeiro!
-                            </td>
-                          </tr>
-                        ) : (
-                          ranking.turma.map((item, i) => {
-                            const isMe = Boolean(
-                              user?.username && item.name === user.username
-                            );
-                            return (
-                              <tr
-                                key={i}
-                                className={`hover:bg-gray-50 dark:hover:bg-[#202024] ${
-                                  isMe ? "bg-[#ffcc02]/20" : ""
-                                }`}
-                              >
-                                <td className="px-6 py-4 text-center">
-                                  {i === 0 ? (
-                                    <span className="text-xl">👑</span>
-                                  ) : (
-                                    <span className="font-bold text-gray-400 dark:text-gray-500">
-                                      {i + 1}
-                                    </span>
-                                  )}
-                                </td>
-                                <td className="px-6 py-4 font-bold text-gray-900 dark:text-gray-100">
-                                  {item.name}
-                                  {isMe && (
-                                    <span className="ml-2 text-[10px] bg-[#ffcc02] text-black px-2 py-0.5 rounded uppercase">
-                                      Você
-                                    </span>
-                                  )}
-                                </td>
-                                <td className="px-6 py-4 text-right font-mono font-black text-[#ffcc02] dark:text-[#ffcc02]">
-                                  {item.points || 0}
-                                </td>
-                                <td className="px-6 py-4 text-right font-mono font-bold text-gray-700 dark:text-gray-300">
-                                  {item.lessons_completed || 0}
-                                </td>
-                                <td className="px-6 py-4 text-right font-mono font-bold text-gray-900 dark:text-gray-100">
-                                  {item.best_wpm || 0}
-                                </td>
-                                <td className="px-6 py-4 text-right font-mono text-gray-500 dark:text-gray-400">
-                                  {Math.floor(item.best_accuracy || 0)}%
-                                </td>
-                              </tr>
-                            );
-                          })
-                        )}
-                      </tbody>
-                    </table>
-                  </TypingRankingScrollArea>
-                </div>
-              )}
+        <div className="max-w-5xl mx-auto p-6 md:p-10 animate-fade-in pb-20">
+          {rankingTab === "turma" && isStaff && turmas.length > 0 && (
+            <div className="mb-4 flex items-center justify-end gap-3">
+              <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                Visualizar Turma:
+              </span>
+              <select
+                className="text-xs bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded px-2 py-1 outline-none text-gray-900 dark:text-gray-100"
+                value={selectedTurmaId}
+                onChange={(e) => setSelectedTurmaId(e.target.value)}
+              >
+                {turmas.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.nome}
+                  </option>
+                ))}
+              </select>
             </div>
           )}
+            <GameRankingBoard
+              title={
+                rankingTab === "global"
+                  ? "Ranking Global de Digitação"
+                  : "Ranking da Turma"
+              }
+              subtitle="Pontos, lições, velocidade e precisão das lições concluídas."
+              loading={loadingRanking}
+              theme="gold"
+              emptyMessage={
+                rankingTab === "turma" &&
+                !(user?.turmaId || user?.turma_id) &&
+                !isStaff
+                  ? "Você não está vinculado a uma turma."
+                  : rankingTab === "turma"
+                  ? "Sua turma ainda não tem recordes. Seja o primeiro!"
+                  : "Nenhum recorde registrado."
+              }
+              entries={mapTypingLessonRanking(
+                rankingTab === "global" ? ranking.global : ranking.turma,
+                user?.username
+              )}
+            />
         </div>
       )}
     </div>

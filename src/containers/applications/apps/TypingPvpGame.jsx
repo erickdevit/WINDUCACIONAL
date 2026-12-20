@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useMemo } from "react";
 import { Icon } from "../../../utils/general";
 import { api } from "../../../lib/api";
 import shipSprite from "./assets/typingSpace/ship.png";
+import { getProjectileSprite } from "./projectileSprites";
 import orbitaBackground from "./assets/typingSpace/backgrounds/orbita-inicial.png";
 import {
   areTypingCharactersEquivalent,
@@ -1112,62 +1113,33 @@ export const TypingPvpGame = ({
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#18181b] border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden shadow-sm">
-          <table className="w-full text-left">
-            <thead className="text-xs uppercase text-gray-400 bg-gray-50 dark:bg-[#18181b] border-b border-gray-200 dark:border-gray-800 sticky top-0 z-10">
-              <tr>
-                <th className="px-6 py-3">Colega</th>
-                <th className="px-6 py-3 w-32 text-center">Status</th>
-                <th className="px-6 py-3 w-40 text-right">Ação</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100 dark:divide-gray-800/60">
-              {lobbyPlayers.length === 0 ? (
-                <tr>
-                  <td
-                    colSpan="3"
-                    className="p-12 text-center text-gray-500 dark:text-gray-400 font-medium"
-                  >
-                    Nenhum colega online no momento.
-                  </td>
-                </tr>
-              ) : (
-                lobbyPlayers.map((p) => (
-                  <tr
-                    key={p.id}
-                    className="hover:bg-gray-50/50 dark:hover:bg-[#202024] transition-colors group"
-                  >
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center border border-gray-200 dark:border-gray-700">
-                          <span className="font-bold text-gray-400 dark:text-gray-500 text-xs">
-                            {p.username.charAt(0).toUpperCase()}
-                          </span>
-                        </div>
-                        <span className="font-bold text-gray-900 dark:text-gray-100">
-                          {p.username}
-                        </span>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 text-center">
-                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
-                        <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                        Online
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 text-right">
-                      <button
-                        onClick={() => challengePlayer(p.id, p.username)}
-                        className="bg-[#ffcc02] hover:brightness-110 text-black px-4 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm"
-                      >
-                        Desafiar
-                      </button>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+        <div className="typingPvpLobbyGrid">
+          {lobbyPlayers.length === 0 ? (
+            <div className="typingPvpLobbyEmpty">
+              Nenhum colega online no momento.
+            </div>
+          ) : (
+            lobbyPlayers.map((p) => (
+              <article key={p.id} className="typingPvpFighterCard">
+                <div className="typingPvpFighterAvatar">
+                  {p.username.charAt(0).toUpperCase()}
+                </div>
+                <div>
+                  <strong>{p.username}</strong>
+                  <span className="typingPvpOnlinePill">
+                    <i />
+                    Online
+                  </span>
+                </div>
+                <button
+                  onClick={() => challengePlayer(p.id, p.username)}
+                  className="bg-[#ffcc02] hover:brightness-110 text-black px-4 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm"
+                >
+                  Desafiar
+                </button>
+              </article>
+            ))
+          )}
         </div>
 
         {challengeReceived && (
@@ -1386,6 +1358,13 @@ export const TypingPvpGame = ({
               }}
               aria-hidden="true"
             >
+              <img
+                src={getProjectileSprite().src}
+                alt=""
+                className="typingSpaceShotSprite"
+                width={getProjectileSprite().renderWidth}
+                height={getProjectileSprite().renderHeight}
+              />
               <span className="typingSpaceShotCore" />
               <span className="typingSpaceShotGlow" />
             </div>

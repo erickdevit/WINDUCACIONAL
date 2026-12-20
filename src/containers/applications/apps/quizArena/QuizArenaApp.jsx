@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { AppWindow } from "../../../../components/shared/AppWindow";
 import { api } from "../../../../lib/api";
+import { GameRankingBoard } from "../../../../components/shared/GameRankingBoard";
 import "./quizArena.scss";
 
 export function QuizArenaApp() {
@@ -427,37 +428,32 @@ function QuizArenaView({ visible }) {
                   </button>
                 </div>
 
-                <table>
-                  <thead>
-                    <tr>
-                      <th>#</th>
-                      <th>Aluno</th>
-                      <th>Pontos Totais</th>
-                      <th>Partidas</th>
-                      <th>1º Lugares</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {(rankingTab === "turma" ? rankings.turmaRankings : rankings.globalRankings).map(
-                      (item, idx) => (
-                        <tr key={item.user_id}>
-                          <td className="posCell">{idx + 1}º</td>
-                          <td className="nameCell">{item.display_name || item.username}</td>
-                          <td className="pointsCell">{item.total_points || 0} pts</td>
-                          <td>{item.quizzes_played || 0}</td>
-                          <td>{item.first_place_count || 0} 🏆</td>
-                        </tr>
-                      )
-                    )}
-                    {(rankingTab === "turma" ? rankings.turmaRankings : rankings.globalRankings).length === 0 && (
-                      <tr>
-                        <td colSpan="5" style={{ textAlign: "center", padding: "2rem", color: "#94a3b8" }}>
-                          Nenhum ranking registrado ainda.
-                        </td>
-                      </tr>
-                    )}
-                  </tbody>
-                </table>
+                <GameRankingBoard
+                  title={
+                    rankingTab === "turma"
+                      ? "Ranking da Turma"
+                      : "Ranking Global"
+                  }
+                  subtitle="Pontos, partidas e primeiros lugares da Arena."
+                  theme="quiz"
+                  emptyMessage="Nenhum ranking registrado ainda."
+                  entries={(rankingTab === "turma"
+                    ? rankings.turmaRankings
+                    : rankings.globalRankings
+                  ).map((item) => ({
+                    id: item.user_id,
+                    name: item.display_name || item.username,
+                    isMe: item.user_id === person.id,
+                    score: item.total_points || 0,
+                    stats: [
+                      { label: "Partidas", value: item.quizzes_played || 0 },
+                      {
+                        label: "1º lugares",
+                        value: item.first_place_count || 0,
+                      },
+                    ],
+                  }))}
+                />
               </div>
             )}
 
@@ -714,7 +710,12 @@ function QuizPodiumView({ leaderboard, onLeave }) {
 
   return (
     <div className="podiumContainer">
-      <h2>🏆 Pódio Final da Arena 🏆</h2>
+      <img
+        src="/img/games/ranking-trophy-banner.jpg"
+        alt=""
+        className="podiumTrophyArt"
+      />
+      <h2>Pódio Final da Arena</h2>
 
       <div className="podiumStage">
         {second && (
@@ -726,7 +727,7 @@ function QuizPodiumView({ leaderboard, onLeave }) {
         )}
         {first && (
           <div className="podiumStep first">
-            <div className="playerAvatar">👑 {first.displayName}</div>
+            <div className="playerAvatar">{first.displayName}</div>
             <div className="scoreBadge">{first.totalPoints} pts</div>
             <div className="pillar">1º</div>
           </div>

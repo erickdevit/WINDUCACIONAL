@@ -124,6 +124,13 @@ const ResultModal = ({ result, fallbackDrawing, onSaveVirtualDisk, onDownloadPng
   return (
     <div className="drawingResultOverlay" role="dialog" aria-label="Resultado do Desafio">
       <div className={`drawingResultModal ${isWinner ? "winner" : "encouragement"}`}>
+        {isWinner ? (
+          <div className="drawingWinnerBurst" aria-hidden="true">
+            {Array.from({ length: 14 }, (_, index) => (
+              <i key={index} style={{ "--burst-index": index }} />
+            ))}
+          </div>
+        ) : null}
         <header className="drawingResultHeader">
           <div className="drawingResultBadge">
             {isWinner ? "🏆 Campeão da Rodada!" : "💙 Sinto Muito - Não foi desta vez"}
