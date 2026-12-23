@@ -2164,10 +2164,10 @@
   }
 
   .rankingsTableContainer {
-    background: rgba(30, 41, 59, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: transparent;
+    border: 0;
     border-radius: 14px;
-    overflow: hidden;
+    overflow: visible;
 
     table {
       width: 100%;
@@ -2674,6 +2674,29 @@
   box-shadow: 0 18px 34px rgba(0, 0, 0, 0.5),
     inset 0 2px rgba(255, 255, 255, 0.1) !important;
   transform: perspective(1000px) rotateX(5deg);
+}
+
+.ticTacToeMark {
+  width: 58%;
+  height: 58%;
+  display: block;
+}
+
+.ticTacToeMark.isX path {
+  fill: none;
+  stroke: #67e8f9;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.ticTacToeMark.isO circle {
+  fill: none;
+  stroke: #fda4af;
+  stroke-width: 8;
+}
+
+.hangmanFigure {
+  overflow: visible;
 }
 
 .ticTacToeCell {

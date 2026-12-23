@@ -6,12 +6,14 @@ import { TYPING_LESSONS } from "../assets/typingLessons";
 import { useTypingEngine } from "./hooks/useTypingEngine";
 import { GameCanvas } from "./GameCanvas";
 import { api } from "../../../../lib/api";
-import { TypingRankingScrollArea } from "../TypingRankingScrollArea";
+import { GameRankingBoard } from "../../../../components/shared/GameRankingBoard";
+import { TypingKidsMascot } from "../../../../components/shared/TypingKidsMascot";
 import { areTypingCharactersEquivalent } from "../typingInput";
 import { useTypingGameSettings } from "../typingSettings";
 import { TypingSpaceGame } from "../TypingSpaceGame";
 import { TypingPvpGame } from "../TypingPvpGame";
 import { TypingDifficultyAssignmentPanel } from "../TypingDifficultyAssignmentPanel";
+import "../typing/typing.scss";
 import "./typingKids.scss";
 
 export const TypingKidsApp = () => {
@@ -244,7 +246,7 @@ export const TypingKidsApp = () => {
               className={`px-4 py-2 text-sm font-bold rounded transition-colors ${
                 view === "menu"
                   ? "bg-[#ffcc02] text-black"
-                  : "bg-gray-900 text-white hover:bg-gray-800"
+                  : "bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700"
               }`}
               onClick={() => setView("menu")}
             >
@@ -254,7 +256,7 @@ export const TypingKidsApp = () => {
               className={`px-4 py-2 text-sm font-bold rounded transition-colors ${
                 view === "ranking"
                   ? "bg-[#ffcc02] text-black"
-                  : "bg-gray-900 text-white hover:bg-gray-800"
+                  : "bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700"
               }`}
               onClick={() => setView("ranking")}
             >
@@ -264,7 +266,7 @@ export const TypingKidsApp = () => {
               className={`px-4 py-2 text-sm font-bold rounded transition-colors ${
                 view.startsWith("games")
                   ? "bg-[#ffcc02] text-black"
-                  : "bg-gray-900 text-white hover:bg-gray-800"
+                  : "bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700"
               }`}
               onClick={() => setView("games-solo")}
             >
@@ -276,7 +278,7 @@ export const TypingKidsApp = () => {
                   className={`px-3 py-1.5 text-xs font-bold rounded-md tracking-wider transition-colors ${
                     view === "games-solo"
                       ? "bg-[#ffcc02] text-black"
-                      : "bg-gray-800 text-white hover:bg-gray-700"
+                      : "bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700"
                   }`}
                   onClick={() => setView("games-solo")}
                 >
@@ -286,7 +288,7 @@ export const TypingKidsApp = () => {
                   className={`px-3 py-1.5 text-xs font-bold rounded-md tracking-wider transition-colors ${
                     view === "games-pvp"
                       ? "bg-[#ffcc02] text-black"
-                      : "bg-gray-800 text-white hover:bg-gray-700"
+                      : "bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700"
                   }`}
                   onClick={() => setView("games-pvp")}
                 >
@@ -296,7 +298,7 @@ export const TypingKidsApp = () => {
                   className={`px-3 py-1.5 text-xs font-bold rounded-md tracking-wider transition-colors ${
                     view === "games-pvp-scores"
                       ? "bg-[#ffcc02] text-black"
-                      : "bg-gray-800 text-white hover:bg-gray-700"
+                      : "bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700"
                   }`}
                   onClick={() => setView("games-pvp-scores")}
                 >
@@ -306,7 +308,7 @@ export const TypingKidsApp = () => {
                   className={`px-3 py-1.5 text-xs font-bold rounded-md tracking-wider transition-colors ${
                     view === "games-scores"
                       ? "bg-[#ffcc02] text-black"
-                      : "bg-gray-800 text-white hover:bg-gray-700"
+                      : "bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700"
                   }`}
                   onClick={() => setView("games-scores")}
                 >
@@ -319,7 +321,7 @@ export const TypingKidsApp = () => {
                 className={`px-3 py-2 text-sm font-bold rounded transition-colors flex items-center justify-center ${
                   view === "config"
                     ? "bg-[#ffcc02] text-black"
-                    : "bg-gray-900 text-white hover:bg-gray-800"
+                    : "bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700"
                 }`}
                 onClick={() => setView("config")}
                 title="Configurações"
@@ -331,12 +333,12 @@ export const TypingKidsApp = () => {
           </div>
 
           {view === "ranking" && (
-            <div className="absolute left-1/2 -translate-x-1/2 flex bg-gray-900 dark:bg-black rounded-lg p-1">
+            <div className="flex bg-gray-200 dark:bg-gray-800 rounded-lg p-1">
               <button
                 className={`px-4 py-1.5 text-sm font-bold rounded-md transition-all ${
                   rankingTab === "global"
                     ? "bg-[#ffcc02] text-black"
-                    : "bg-transparent text-white hover:bg-gray-700"
+                    : "bg-transparent text-gray-700 dark:text-gray-200 hover:bg-white/70"
                 }`}
                 onClick={() => setRankingTab("global")}
               >
@@ -346,7 +348,7 @@ export const TypingKidsApp = () => {
                 className={`px-4 py-1.5 text-sm font-bold rounded-md transition-all ${
                   rankingTab === "turma"
                     ? "bg-[#ffcc02] text-black"
-                    : "bg-transparent text-white hover:bg-gray-700"
+                    : "bg-transparent text-gray-700 dark:text-gray-200 hover:bg-white/70"
                 }`}
                 onClick={() => setRankingTab("turma")}
               >
@@ -372,19 +374,19 @@ export const TypingKidsApp = () => {
         {/* MENU VIEW */}
         {view === "menu" && (
           <div className="max-w-6xl mx-auto p-10 animate-fade-in pb-20">
-            <div className="mb-8 border-b border-gray-200 dark:border-gray-800 pb-6 flex flex-col md:flex-row md:items-end justify-between">
+            <div className="typingKidsHeader mb-8">
+              <TypingKidsMascot size={64} />
               <div>
                 <h1 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">
                   Cursos de Digitação Kids
                 </h1>
                 <p className="text-gray-500 dark:text-gray-400 text-sm mt-2 font-medium">
-                  Cada acerto move o personagem pelas plataformas. Erros reduzem
-                  vidas e podem derrubar o aluno no obstáculo.
+                  Cada acerto move o personagem. Os erros reduzem vidas.
                 </p>
               </div>
-              <div className="mt-4 md:mt-0 text-sm font-bold text-green-600 dark:text-green-500 bg-green-50 dark:bg-green-900/10 px-3 py-1.5 rounded-lg border border-green-200 dark:border-green-800/50">
+              <div className="typingKidsProgress">
                 {engine.completedLessons.length} / {TYPING_LESSONS.length}{" "}
-                Concluídas
+                concluídas
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
@@ -404,15 +406,6 @@ export const TypingKidsApp = () => {
                         : "bg-white border-blue-200 hover:border-blue-400 hover:scale-105 dark:bg-gray-800 dark:border-gray-700"
                     }`}
                   >
-                    <div className="text-4xl mb-4">
-                      {i === TYPING_LESSONS.length - 1
-                        ? "🏆"
-                        : isCompleted
-                        ? "⭐"
-                        : isLocked
-                        ? "🔒"
-                        : "🍄"}
-                    </div>
                     <div className="text-sm text-gray-500 dark:text-gray-400 font-bold uppercase tracking-widest mb-1">
                       Mundo {i + 1}
                     </div>
@@ -438,124 +431,47 @@ export const TypingKidsApp = () => {
 
         {/* RANKING VIEW */}
         {view === "ranking" && (
-          <div className="max-w-4xl mx-auto p-6 md:p-10 animate-fade-in pb-20">
-            {loadingRanking ? (
-              <div className="flex justify-center items-center min-h-[280px]">
-                <div className="animate-spin text-amber-500 text-4xl">⭐</div>
-              </div>
-            ) : (
-              <div className="bg-white dark:bg-gray-900 border-4 border-amber-100 dark:border-gray-800 rounded-3xl overflow-hidden shadow-xl">
-                {rankingTab === "turma" && isStaff && turmas.length > 0 && (
-                  <div className="px-6 py-4 bg-amber-50 dark:bg-gray-800 border-b-2 border-amber-100 dark:border-gray-700 flex items-center justify-between">
-                    <span className="text-sm font-black text-amber-800 dark:text-amber-500 uppercase tracking-wider">
-                      Ver Ranking da Turma:
-                    </span>
-                    <select
-                      className="text-sm bg-white dark:bg-gray-900 border-2 border-amber-200 dark:border-gray-700 rounded-xl px-3 py-1.5 outline-none font-bold text-gray-800 dark:text-gray-100 shadow-sm"
-                      value={selectedTurmaId}
-                      onChange={(e) => setSelectedTurmaId(e.target.value)}
-                    >
-                      {turmas.map((t) => (
-                        <option key={t.id} value={t.id}>
-                          {t.nome}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                )}
-                <TypingRankingScrollArea variant="kids">
-                  <table className="w-full text-left">
-                    <thead className="bg-amber-50 dark:bg-gray-800 border-b-2 border-amber-200 dark:border-gray-700 sticky top-0 z-10">
-                      <tr>
-                        <th className="px-6 py-4 text-center text-amber-800 dark:text-amber-500 font-black">
-                          Pos
-                        </th>
-                        <th className="px-6 py-4 text-amber-800 dark:text-amber-500 font-black">
-                          Jogador
-                        </th>
-                        <th className="px-6 py-4 text-right text-amber-800 dark:text-amber-500 font-black">
-                          Pontos
-                        </th>
-                        <th className="px-6 py-4 text-right text-amber-800 dark:text-amber-500 font-black">
-                          PPM
-                        </th>
-                        <th className="px-6 py-4 text-right text-amber-800 dark:text-amber-500 font-black">
-                          Precisão
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
-                      {(rankingTab === "global"
-                        ? ranking.global
-                        : ranking.turma
-                      ).length === 0 ? (
-                        <tr>
-                          <td
-                            colSpan="5"
-                            className="p-12 text-center text-gray-500 dark:text-gray-400 font-bold text-lg"
-                          >
-                            Nenhum herói registrou pontos ainda.
-                          </td>
-                        </tr>
-                      ) : (
-                        (rankingTab === "global"
-                          ? ranking.global
-                          : ranking.turma
-                        ).map((item, i) => {
-                          const isMe =
-                            item.name === (user.name || user.username);
-                          return (
-                            <tr
-                              key={i}
-                              className={`hover:bg-amber-50/50 dark:hover:bg-gray-800/50 transition-colors ${
-                                isMe ? "bg-amber-100 dark:bg-amber-900/30" : ""
-                              }`}
-                            >
-                              <td className="px-6 py-5 text-center">
-                                {i === 0 ? (
-                                  <span className="text-3xl drop-shadow-md">
-                                    👑
-                                  </span>
-                                ) : i === 1 ? (
-                                  <span className="text-2xl drop-shadow-md">
-                                    🥈
-                                  </span>
-                                ) : i === 2 ? (
-                                  <span className="text-2xl drop-shadow-md">
-                                    🥉
-                                  </span>
-                                ) : (
-                                  <span className="font-black text-gray-400 dark:text-gray-500 text-xl">
-                                    {i + 1}
-                                  </span>
-                                )}
-                              </td>
-                              <td className="px-6 py-5 font-black text-lg text-gray-800 dark:text-gray-100">
-                                {item.name}
-                                {isMe && (
-                                  <span className="ml-3 text-[10px] bg-amber-400 text-amber-900 px-3 py-1 rounded-full uppercase tracking-wider">
-                                    Você
-                                  </span>
-                                )}
-                              </td>
-                              <td className="px-6 py-5 text-right font-mono font-black text-2xl text-amber-500">
-                                {item.points || 0}
-                              </td>
-                              <td className="px-6 py-5 text-right font-mono font-bold text-lg text-blue-500">
-                                {item.best_wpm || 0}
-                              </td>
-                              <td className="px-6 py-5 text-right font-mono font-bold text-lg text-green-500">
-                                {Math.floor(item.best_accuracy || 0)}%
-                              </td>
-                            </tr>
-                          );
-                        })
-                      )}
-                    </tbody>
-                  </table>
-                </TypingRankingScrollArea>
+          <div className="max-w-5xl mx-auto p-6 md:p-10 animate-fade-in pb-20">
+            {rankingTab === "turma" && isStaff && turmas.length > 0 && (
+              <div className="mb-4 flex items-center justify-end gap-3">
+                <span className="text-sm font-black text-amber-800 dark:text-amber-500 uppercase tracking-wider">
+                  Ver Ranking da Turma:
+                </span>
+                <select
+                  className="text-sm bg-white dark:bg-gray-900 border-2 border-amber-200 dark:border-gray-700 rounded-xl px-3 py-1.5 outline-none font-bold text-gray-800 dark:text-gray-100 shadow-sm"
+                  value={selectedTurmaId}
+                  onChange={(e) => setSelectedTurmaId(e.target.value)}
+                >
+                  {turmas.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.nome}
+                    </option>
+                  ))}
+                </select>
               </div>
             )}
+              <GameRankingBoard
+                title="Ranking dos Heróis"
+                tone="light"
+                loading={loadingRanking}
+                emptyMessage="Nenhum herói registrou pontos ainda."
+                entries={(rankingTab === "global"
+                  ? ranking.global
+                  : ranking.turma
+                ).map((item, index) => ({
+                  id: item.user_id || item.id || `${item.name}-${index}`,
+                  name: item.name,
+                  isMe: item.name === (user.name || user.username),
+                  score: item.points || 0,
+                  stats: [
+                    { label: "PPM", value: item.best_wpm || 0 },
+                    {
+                      label: "Precisão",
+                      value: `${Math.floor(item.best_accuracy || 0)}%`,
+                    },
+                  ],
+                }))}
+              />
           </div>
         )}
 
@@ -1065,7 +981,7 @@ export const TypingKidsApp = () => {
                       ? "MANDOU BEM! 🎉"
                       : engine.lives === 0
                       ? "GAME OVER! 💔"
-                      : "TENTE DE NOVO! 🍄"}
+                      : "TENTE DE NOVO!"}
                   </h2>
 
                   <div className="bg-gray-100 dark:bg-gray-900 rounded-2xl p-6 mb-8 shadow-inner">

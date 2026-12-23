@@ -7,6 +7,7 @@ import { CheckersBoard } from "./CheckersBoard";
 import { UnoTable } from "./UnoTable";
 import { TicTacToeBoard } from "./TicTacToeBoard";
 import { HangmanGame } from "./HangmanGame";
+import { GameRankingBoard } from "../../../../components/shared/GameRankingBoard";
 import "./arcade.scss";
 
 export function ArcadeApp() {
@@ -531,49 +532,26 @@ function ArcadeView({ visible }) {
             </div>
 
             <div className="rankingsTableContainer">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Posição</th>
-                    <th>Jogador</th>
-                    <th>Vitórias</th>
-                    <th>Partidas</th>
-                    <th>Pontos Totais</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {(rankingScope === "turma"
-                    ? rankings.turmaRankings
-                    : rankings.globalRankings
-                  ).map((entry, idx) => {
-                    const isMe = entry.userId === person.id;
-                    const medals = ["🥇", "🥈", "🥉"];
-                    return (
-                      <tr
-                        key={entry.userId}
-                        className={isMe ? "currentUserRow" : ""}
-                      >
-                        <td>{medals[idx] || `${idx + 1}º`}</td>
-                        <td>{entry.displayName || entry.username}</td>
-                        <td>{entry.winsCount || 0}</td>
-                        <td>{entry.matchesPlayed || 0}</td>
-                        <td className="text-amber-400 font-extrabold">
-                          {entry.totalPoints || 0} pts
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-
-              {(rankingScope === "turma"
-                ? rankings.turmaRankings
-                : rankings.globalRankings
-              ).length === 0 && (
-                <div className="text-center py-10 text-slate-500 text-sm">
-                  Nenhuma pontuação registrada para este ranking ainda.
-                </div>
-              )}
+              <GameRankingBoard
+                title="Hall da Fama do Arcade"
+                subtitle="Vitórias, partidas e pontos."
+                tone="dark"
+                scoreLabel="Pontos"
+                emptyMessage="Nenhuma pontuação registrada para este ranking ainda."
+                entries={(rankingScope === "turma"
+                  ? rankings.turmaRankings
+                  : rankings.globalRankings
+                ).map((entry) => ({
+                  id: entry.userId,
+                  name: entry.displayName || entry.username,
+                  isMe: entry.userId === person.id,
+                  score: entry.totalPoints || 0,
+                  stats: [
+                    { label: "Vitórias", value: entry.winsCount || 0 },
+                    { label: "Partidas", value: entry.matchesPlayed || 0 },
+                  ],
+                }))}
+              />
             </div>
           </div>
         )}

@@ -1,0 +1,147 @@
+.gameRankingBoard {
+  --rank-bg: #ffffff;
+  --rank-text: #1f2937;
+  --rank-muted: #6b7280;
+  --rank-line: #e5e7eb;
+  --rank-accent: #b45309;
+  --rank-me: #fffbeb;
+  color: var(--rank-text);
+  background: var(--rank-bg);
+  border: 1px solid var(--rank-line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.gameRankingBoard.tone-dark {
+  --rank-bg: #111827;
+  --rank-text: #f3f4f6;
+  --rank-muted: #9ca3af;
+  --rank-line: rgba(255, 255, 255, 0.08);
+  --rank-accent: #fbbf24;
+  --rank-me: rgba(251, 191, 36, 0.12);
+}
+
+.gameRankingHeader {
+  padding: 20px 22px 8px;
+}
+
+.gameRankingHeader h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.gameRankingHeader p {
+  margin: 4px 0 0;
+  color: var(--rank-muted);
+  font-size: 0.875rem;
+}
+
+.gameRankingEmpty,
+.gameRankingLoader {
+  padding: 36px 22px 42px;
+  color: var(--rank-muted);
+  text-align: center;
+}
+
+.gameRankingLeaders {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 12px 16px 16px;
+}
+
+.gameRankingLeader {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  border: 1px solid var(--rank-line);
+  border-radius: 12px;
+  background: transparent;
+}
+
+.gameRankingLeader.isMe,
+.gameRankingRow.isMe {
+  background: var(--rank-me);
+}
+
+.gameRankingPlace {
+  color: var(--rank-accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.gameRankingName,
+.gameRankingRowMain strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.gameRankingName em,
+.gameRankingRowMain em {
+  margin-left: 6px;
+  color: var(--rank-accent);
+  font-style: normal;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.gameRankingScore {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.gameRankingScore small {
+  margin-left: 6px;
+  color: var(--rank-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.gameRankingMeta,
+.gameRankingRowMain span {
+  color: var(--rank-muted);
+  font-size: 0.75rem;
+}
+
+.gameRankingList {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px 10px;
+}
+
+.gameRankingRow {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-top: 1px solid var(--rank-line);
+}
+
+.gameRankingRowPlace {
+  color: var(--rank-muted);
+  font-weight: 700;
+  text-align: center;
+}
+
+.gameRankingRowScore {
+  font-weight: 800;
+}
+
+@media (max-width: 720px) {
+  .gameRankingLeaders {
+    grid-template-columns: 1fr;
+  }
+}

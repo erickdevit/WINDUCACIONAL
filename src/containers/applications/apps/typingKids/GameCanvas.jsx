@@ -157,6 +157,72 @@ const drawRoundedRect = (ctx, x, y, width, height, radius) => {
   ctx.fill();
 };
 
+const drawHero = (ctx, color, accent, hit, jumping, camera, dead) => {
+  const bob = jumping ? -2 : Math.sin(camera * 0.18) * 1.4;
+  ctx.save();
+  ctx.translate(0, bob);
+
+  ctx.fillStyle = "rgba(15,23,42,0.22)";
+  ctx.beginPath();
+  ctx.ellipse(0, 20, 16, 4, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = dead ? "#64748b" : "#f59e0b";
+  drawRoundedRect(ctx, -12, 12, 9, 10, 4);
+  drawRoundedRect(ctx, 3, 12, 9, 10, 4);
+
+  ctx.fillStyle = dead ? "#475569" : color;
+  drawRoundedRect(ctx, -13, -4, 26, 20, 8);
+
+  ctx.fillStyle = accent;
+  drawRoundedRect(ctx, -7, 2, 14, 9, 3);
+
+  ctx.fillStyle = dead ? "#94a3b8" : "#f8fafc";
+  ctx.beginPath();
+  ctx.arc(0, -12, 13, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = dead ? "#64748b" : "#2dd4bf";
+  ctx.beginPath();
+  ctx.arc(0, -11, 9, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "#0f172a";
+  ctx.fillRect(-5, -13, 3, 3);
+  ctx.fillRect(3, -13, 3, 3);
+
+  ctx.strokeStyle = hit ? "#ef4444" : "#0f172a";
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  if (hit || dead) {
+    ctx.moveTo(-4, -6);
+    ctx.quadraticCurveTo(0, -9, 4, -6);
+  } else {
+    ctx.moveTo(-4, -7);
+    ctx.quadraticCurveTo(0, -3, 4, -7);
+  }
+  ctx.stroke();
+
+  ctx.fillStyle = "#facc15";
+  ctx.beginPath();
+  ctx.moveTo(0, -28);
+  ctx.lineTo(2, -23);
+  ctx.lineTo(7, -23);
+  ctx.lineTo(3, -20);
+  ctx.lineTo(5, -15);
+  ctx.lineTo(0, -18);
+  ctx.lineTo(-5, -15);
+  ctx.lineTo(-3, -20);
+  ctx.lineTo(-7, -23);
+  ctx.lineTo(-2, -23);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = "#ea580c";
+  drawRoundedRect(ctx, 12, -2, 8, 12, 3);
+  ctx.restore();
+};
+
 const drawHeart = (ctx, x, y, size, color, alpha = 1) => {
   ctx.save();
   ctx.globalAlpha = alpha;
@@ -255,7 +321,11 @@ export const GameCanvas = ({
       lastFrame = now;
 
       const live = propsRef.current;
-      const speed = live.finished
+      const started =
+        (live.score || 0) > 0 ||
+        (live.combo || 0) > 0 ||
+        (live.wpm || 0) > 0;
+      const speed = live.finished || !started
         ? 0
         : 2.4 +
           (live.momentum || 0) * 0.055 +
@@ -539,24 +609,27 @@ export const GameCanvas = ({
 
       ctx.shadowBlur = state.hitFlash > 0 ? 0 : 14;
       ctx.shadowColor = playerColor;
-      ctx.fillStyle = playerColor;
-      drawRoundedRect(
+      ctx.scale(1.45, 1.45);
+      drawHero(
         ctx,
-        -PLAYER_SIZE / 2,
-        -PLAYER_SIZE / 2,
-        PLAYER_SIZE,
-        PLAYER_SIZE,
-        8
+        playerColor,
+        theme.accent,
+        state.hitFlash > 0,
+        state.isJumping,
+        state.camera,
+        state.deadFall || (live.finished && !live.passed)
       );
-
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(-8, -6, 5, 5);
-      ctx.fillRect(4, -6, 5, 5);
-      ctx.fillStyle = state.hitFlash > 0 ? theme.danger : "#111827";
-      ctx.fillRect(-7, -5, 2, 2);
-      ctx.fillRect(5, -5, 2, 2);
-      ctx.fillRect(-6, 6, 13, 3);
       ctx.restore();
+
+      if ((live.combo || 0) >= 4 && !live.finished) {
+        ctx.fillStyle = "rgba(15, 23, 42, 0.7)";
+        drawRoundedRect(ctx, 332, 20, 108, 28, 12);
+        ctx.fillStyle = "#facc15";
+        ctx.font = "900 14px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`COMBO x${live.combo}`, 386, 39);
+        ctx.textAlign = "left";
+      }
 
       if (live.finished) {
         ctx.fillStyle = live.passed

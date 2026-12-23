@@ -61,7 +61,23 @@ export function TicTacToeBoard({ gameState, currentUserId, onMakeMove }) {
                 cellValue === "X" ? "isX" : cellValue === "O" ? "isO" : ""
               } ${isWinningCell ? "winningCell" : ""}`}
             >
-              {cellValue}
+              {cellValue === "X" ? (
+                <svg
+                  className="ticTacToeMark isX"
+                  viewBox="0 0 64 64"
+                  aria-hidden="true"
+                >
+                  <path d="M16 16 L48 48 M48 16 L16 48" />
+                </svg>
+              ) : cellValue === "O" ? (
+                <svg
+                  className="ticTacToeMark isO"
+                  viewBox="0 0 64 64"
+                  aria-hidden="true"
+                >
+                  <circle cx="32" cy="32" r="16" />
+                </svg>
+              ) : null}
             </button>
           );
         })}

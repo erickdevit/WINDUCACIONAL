@@ -70,7 +70,15 @@ export const StudentHistory = () => {
               <div className="card-info-row mt-2">
                 <div className="flex flex-col gap-1">
                   <span className="card-label">Nota Final</span>
-                  <span className="card-value text-xl text-blue-600 font-black">
+                  <span
+                    className={`examScoreBadge text-xl font-black ${
+                      Number(sub.totalScore) >= 8
+                        ? "isHigh"
+                        : Number(sub.totalScore) >= 6
+                        ? "isMid"
+                        : "isLow"
+                    }`}
+                  >
                     {sub.totalScore !== undefined ? sub.totalScore : "-"}
                   </span>
                 </div>

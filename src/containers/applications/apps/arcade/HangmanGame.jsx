@@ -47,45 +47,78 @@ export function HangmanGame({
   const renderHangmanSvg = () => {
     return (
       <svg
-        viewBox="0 0 100 120"
+        viewBox="0 0 120 140"
         role="img"
         aria-label={`${wrongGuesses} de ${maxWrongGuesses} erros`}
-        className="w-32 h-36 stroke-amber-400 fill-none stroke-[3] drop-shadow-lg"
+        className="hangmanFigure w-40 h-44 drop-shadow-lg"
       >
-        {/* Base e Poste */}
-        <line x1="10" y1="110" x2="90" y2="110" className="stroke-slate-600" />
-        <line x1="30" y1="110" x2="30" y2="10" className="stroke-slate-500" />
-        <line x1="30" y1="10" x2="70" y2="10" className="stroke-slate-500" />
-        <line x1="70" y1="10" x2="70" y2="25" className="stroke-amber-600" />
+        <ellipse cx="60" cy="128" rx="34" ry="6" fill="rgba(15,23,42,0.45)" />
+        <rect x="18" y="118" width="78" height="8" rx="3" fill="#64748b" />
+        <rect x="34" y="16" width="8" height="104" rx="3" fill="#94a3b8" />
+        <rect x="34" y="16" width="48" height="8" rx="3" fill="#94a3b8" />
+        <rect x="74" y="16" width="6" height="18" rx="2" fill="#f59e0b" />
 
-        {/* 1. Cabeça */}
         {wrongGuesses >= 1 && (
-          <circle cx="70" cy="35" r="10" className="stroke-rose-400" />
+          <g>
+            <circle cx="77" cy="46" r="14" fill="#fb7185" />
+            <circle cx="72" cy="44" r="2.2" fill="#1f2937" />
+            <circle cx="82" cy="44" r="2.2" fill="#1f2937" />
+            <path
+              d={
+                wrongGuesses >= 6
+                  ? "M71 53 Q77 48 83 53"
+                  : "M71 52 Q77 57 83 52"
+              }
+              fill="none"
+              stroke="#1f2937"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </g>
         )}
 
-        {/* 2. Tronco */}
         {wrongGuesses >= 2 && (
-          <line x1="70" y1="45" x2="70" y2="75" className="stroke-rose-400" />
+          <rect x="71" y="60" width="12" height="28" rx="6" fill="#38bdf8" />
         )}
 
-        {/* 3. Braço Esquerdo */}
         {wrongGuesses >= 3 && (
-          <line x1="70" y1="52" x2="55" y2="65" className="stroke-rose-400" />
+          <path
+            d="M71 66 C58 70, 52 80, 50 88"
+            fill="none"
+            stroke="#fb7185"
+            strokeWidth="6"
+            strokeLinecap="round"
+          />
         )}
 
-        {/* 4. Braço Direito */}
         {wrongGuesses >= 4 && (
-          <line x1="70" y1="52" x2="85" y2="65" className="stroke-rose-400" />
+          <path
+            d="M83 66 C96 70, 102 80, 104 88"
+            fill="none"
+            stroke="#fb7185"
+            strokeWidth="6"
+            strokeLinecap="round"
+          />
         )}
 
-        {/* 5. Perna Esquerda */}
         {wrongGuesses >= 5 && (
-          <line x1="70" y1="75" x2="55" y2="95" className="stroke-rose-400" />
+          <path
+            d="M74 86 C66 98, 60 108, 56 116"
+            fill="none"
+            stroke="#818cf8"
+            strokeWidth="6"
+            strokeLinecap="round"
+          />
         )}
 
-        {/* 6. Perna Direita */}
         {wrongGuesses >= 6 && (
-          <line x1="70" y1="75" x2="85" y2="95" className="stroke-rose-400" />
+          <path
+            d="M80 86 C88 98, 94 108, 98 116"
+            fill="none"
+            stroke="#818cf8"
+            strokeWidth="6"
+            strokeLinecap="round"
+          />
         )}
       </svg>
     );

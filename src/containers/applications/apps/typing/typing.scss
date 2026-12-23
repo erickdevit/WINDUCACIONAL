@@ -240,7 +240,7 @@ body[data-theme="dark"] .typingLessonsScroll::-webkit-scrollbar-track {
   --ranking-scroll-track: rgb(251 191 36 / 12%);
 }
 .typingRankingScrollViewport {
-  max-height: clamp(260px, 52vh, 520px);
+  max-height: none;
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -619,7 +619,18 @@ body[data-theme="dark"] .typingSpaceMissionCard span,
   margin: 12px 0;
 }
 .typingSpaceMissionCard small {
-  color: #9ca3af;
+  color: #4b5563;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.typingSpaceMissionCardBg {
+  display: block;
+  width: 100%;
+  height: 112px;
+  margin-top: 12px;
+  object-fit: cover;
+  border-radius: 8px;
 }
 .typingSpaceArena {
   position: relative;
@@ -1907,4 +1918,124 @@ body[data-theme="dark"] .typingSpaceMissionCard span,
   font-size: 10px;
   font-weight: 800;
   margin-top: 2px;
+}
+
+.typingLessonHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-end;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.typingLessonProgress {
+  min-width: 180px;
+}
+
+.typingLessonProgress strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+}
+
+.typingLessonProgressTrack {
+  overflow: hidden;
+  height: 6px;
+  border-radius: 999px;
+  background: #e5e7eb;
+}
+
+.typingLessonProgressTrack i {
+  display: block;
+  height: 100%;
+  background: #f59e0b;
+}
+
+.typingHudChip {
+  min-width: 78px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.typingSpaceShotSprite {
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  transform: translateY(-50%);
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.85));
+  pointer-events: none;
+}
+
+.typingPvpLobbyGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.typingPvpLobbyEmpty {
+  grid-column: 1 / -1;
+  padding: 48px 16px;
+  text-align: center;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.04);
+  color: #64748b;
+  font-weight: 700;
+}
+
+.typingPvpFighterCard {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #111827, #1f2937);
+  color: #fff;
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.18);
+}
+
+.typingPvpFighterAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  background: linear-gradient(135deg, #ffcc02, #f59e0b);
+  color: #111827;
+}
+
+.typingPvpFighterCard strong {
+  display: block;
+}
+
+.typingPvpOnlinePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #86efac;
+}
+
+.typingPvpOnlinePill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+[data-theme="dark"] .typingHudChip {
+  background: rgba(15, 23, 42, 0.72);
 }
